@@ -1,0 +1,2887 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Newrest / Cheffie's — منوی ماهانه غذا</title>
+
+  <!-- Google Fonts: Vazirmatn (Persian), Cairo (Arabic), Plus Jakarta Sans (English) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              50: '#eef4fa',
+              100: '#d7e5f3',
+              200: '#b3cde8',
+              300: '#81add9',
+              400: '#4b86c5',
+              500: '#2a68aa',
+              600: '#1d4f8a',
+              700: '#173e6f',
+              800: '#13325a',
+              900: '#0F2942',
+              950: '#081828',
+            },
+            tealbrand: {
+              400: '#2dd4bf',
+              500: '#14b8a6',
+              600: '#0D9488',
+              700: '#0f766e',
+            },
+            amberbrand: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#D97706',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Dynamic Font Assignment per Language */
+    html[lang="fa"] body { font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif; }
+    html[lang="ar"] body { font-family: 'Cairo', system-ui, -apple-system, sans-serif; }
+    html[lang="en"] body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; }
+
+    /* Hide scrollbar for clean horizontal strips */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Smooth Card Entrance */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Subtle Hero Mesh Background */
+    .hero-mesh {
+      background-color: #0F2942;
+      background-image:
+        radial-gradient(at 85% 15%, rgba(13, 148, 136, 0.42) 0px, transparent 52%),
+        radial-gradient(at 12% 85%, rgba(217, 119, 6, 0.25) 0px, transparent 50%),
+        radial-gradient(at 50% 0%, rgba(42, 104, 170, 0.35) 0px, transparent 60%);
+    }
+
+    /* Shimmer placeholder for loading images */
+    .img-shimmer {
+      background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+    }
+    .dark .img-shimmer {
+      background: linear-gradient(90deg, #162b42 25%, #1e3a57 50%, #162b42 75%);
+      background-size: 200% 100%;
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-navy-950 dark:text-slate-100 min-h-screen antialiased selection:bg-tealbrand-500 selection:text-white pb-24 md:pb-12 transition-colors duration-300">
+
+  <!-- ==================== STICKY GLASS HEADER ==================== -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/85 dark:bg-navy-950/85 border-b border-slate-200/80 dark:border-navy-800/80 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+      <!-- Brand Identity -->
+      <button onclick="goHomeToday()" class="flex items-center gap-2.5 group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-navy-900 via-navy-700 to-tealbrand-600 flex items-center justify-center text-white shadow-md shadow-navy-900/20 group-hover:scale-105 transition-transform">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div class="text-start leading-tight">
+          <div class="flex items-center gap-1.5">
+            <span class="font-extrabold text-base sm:text-lg tracking-tight text-navy-900 dark:text-white">newrest</span>
+            <span class="text-xs font-bold px-1.5 py-0.5 rounded-md bg-tealbrand-600/15 text-tealbrand-700 dark:text-tealbrand-400">Cheffie's</span>
+          </div>
+          <p id="header-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400 font-medium hidden sm:block"></p>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation Tabs -->
+      <nav id="desktop-nav" class="hidden md:flex items-center gap-1 bg-slate-100/90 dark:bg-navy-900/90 p-1 rounded-2xl border border-slate-200/70 dark:border-navy-800">
+        <!-- Rendered dynamically -->
+      </nav>
+
+      <!-- Right Controls: Language Switcher & Theme Toggle -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- Trilingual Switcher -->
+        <div class="flex items-center bg-slate-100 dark:bg-navy-900 p-1 rounded-xl border border-slate-200/70 dark:border-navy-800 text-xs font-bold" role="group" aria-label="Language switcher">
+          <button onclick="setLang('fa')" id="lang-btn-fa" class="px-2 sm:px-2.5 py-1.5 rounded-lg transition-all">فارسی</button>
+          <button onclick="setLang('ar')" id="lang-btn-ar" class="px-2 sm:px-2.5 py-1.5 rounded-lg transition-all">العربية</button>
+          <button onclick="setLang('en')" id="lang-btn-en" class="px-2 sm:px-2.5 py-1.5 rounded-lg transition-all">EN</button>
+        </div>
+
+        <!-- Dark Mode Toggle -->
+        <button onclick="toggleTheme()" id="theme-toggle" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-200/70 dark:border-navy-800 flex items-center justify-center text-slate-600 dark:text-amberbrand-400 hover:bg-slate-200/70 dark:hover:bg-navy-800 transition-colors" aria-label="Toggle Theme">
+          <svg id="icon-sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg id="icon-moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO BANNER ==================== -->
+  <section class="hero-mesh text-white relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 24px 24px;"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9 relative z-10">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+        <!-- Greeting & Live Date Info -->
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="hero-live-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-tealbrand-500/20 text-tealbrand-400 border border-tealbrand-400/30">
+              <span class="w-2 h-2 rounded-full bg-tealbrand-400 animate-pulse"></span>
+              <span id="hero-live-text"></span>
+            </span>
+            <span id="hero-cycle-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amberbrand-500/20 text-amberbrand-400 border border-amberbrand-400/30"></span>
+          </div>
+          <h1 id="hero-title" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-snug"></h1>
+          <p id="hero-date-line" class="text-sm sm:text-base text-slate-300 font-medium flex flex-wrap items-center gap-2"></p>
+        </div>
+
+        <!-- Quick Controls Card (Today / Tomorrow / Date Picker / Cycle Switcher) -->
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3 sm:p-4 flex flex-col gap-3 w-full lg:w-auto lg:min-w-[420px]">
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="selectToday()" id="btn-today" class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-tealbrand-600 hover:bg-tealbrand-500 text-white shadow-sm transition-all flex items-center justify-center gap-1.5"></button>
+            <button onclick="selectTomorrow()" id="btn-tomorrow" class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/15 hover:bg-white/25 text-white transition-all flex items-center justify-center gap-1.5"></button>
+            <div class="relative flex-1 min-w-[140px]">
+              <input type="date" id="date-picker" onchange="handleDatePicker(this.value)" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy-950/60 border border-white/20 text-white focus:outline-none focus:ring-2 focus:ring-tealbrand-400 cursor-pointer" />
+            </div>
+          </div>
+          <!-- Manual Cycle Switcher -->
+          <div class="grid grid-cols-2 gap-1.5 bg-navy-950/50 p-1 rounded-xl border border-white/10">
+            <button onclick="switchCycle('A')" id="cycle-btn-A" class="py-1.5 px-2.5 rounded-lg text-xs font-bold transition-all text-center"></button>
+            <button onclick="switchCycle('B')" id="cycle-btn-B" class="py-1.5 px-2.5 rounded-lg text-xs font-bold transition-all text-center"></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7-Day Interactive Strip (Sun - Sat) -->
+      <div id="week-strip-wrapper" class="mt-6">
+        <div id="week-strip" class="grid grid-cols-7 gap-1.5 sm:gap-2.5 overflow-x-auto no-scrollbar pb-1">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6">
+    <!-- Dynamic View Container -->
+    <div id="app-content" class="space-y-8">
+      <!-- Rendered dynamically based on activeView: daily | weekly | search | favorites -->
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8 border-t border-slate-200 dark:border-navy-800/80 text-center text-xs text-slate-500 dark:text-slate-400">
+    <p id="footer-text"></p>
+  </footer>
+
+  <!-- ==================== MOBILE BOTTOM NAVIGATION ==================== -->
+  <nav id="mobile-nav" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-navy-950/95 backdrop-blur-xl border-t border-slate-200 dark:border-navy-800 px-2 py-1.5 shadow-lg">
+    <div id="mobile-nav-grid" class="grid grid-cols-4 gap-1 max-w-md mx-auto">
+      <!-- Rendered dynamically -->
+    </div>
+  </nav>
+
+  <!-- ==================== DISH DETAIL MODAL ==================== -->
+  <div id="dish-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-navy-950/75 backdrop-blur-sm transition-opacity" onclick="closeModalOnBackdrop(event)">
+    <div id="dish-modal-panel" class="bg-white dark:bg-navy-900 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200/80 dark:border-navy-700 animate-fade-up">
+      <!-- Modal content rendered dynamically -->
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-20 md:bottom-6 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300">
+    <div id="toast-inner" class="px-4 py-2.5 rounded-2xl bg-navy-900 dark:bg-tealbrand-600 text-white text-xs sm:text-sm font-bold shadow-xl flex items-center gap-2 whitespace-nowrap"></div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    /* =========================================================================
+       1. CURATED CULINARY PHOTOGRAPHY LIBRARY & BULLETPROOF FALLBACKS
+       ========================================================================= */
+    const PHOTO_POOL = {
+      // Soups
+      lentil_soup: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=640&q=80',
+      cream_soup: 'https://images.unsplash.com/photo-1603105037880-880cd4edfb0d?auto=format&fit=crop&w=640&q=80',
+      harira_soup: 'https://images.unsplash.com/photo-1588566565463-180a5b2090d2?auto=format&fit=crop&w=640&q=80',
+      chicken_corn_soup: 'https://images.unsplash.com/photo-1613844237701-8f3664fc2eff?auto=format&fit=crop&w=640&q=80',
+      vermicelli_soup: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=640&q=80',
+      potato_soup: 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=640&q=80',
+
+      // Appetizers & Mezze
+      hummus: 'https://images.unsplash.com/photo-1577805947697-89e18249d767?auto=format&fit=crop&w=640&q=80',
+      babaganouj: 'https://images.unsplash.com/photo-1541518763669-27fef04b14ea?auto=format&fit=crop&w=640&q=80',
+      muhammara: 'https://images.unsplash.com/photo-1626200419199-391ae4be7a41?auto=format&fit=crop&w=640&q=80',
+      olives: 'https://images.unsplash.com/photo-1625944525533-473f1a3d54e7?auto=format&fit=crop&w=640&q=80',
+      pickles: 'https://images.unsplash.com/photo-1589621316382-008455b857cd?auto=format&fit=crop&w=640&q=80',
+      cold_cuts: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=640&q=80',
+      tzatziki: 'https://images.unsplash.com/photo-1563379926898-05f4575a45d8?auto=format&fit=crop&w=640&q=80',
+      beetroot_dip: 'https://images.unsplash.com/photo-1511690743698-d9d85f2fbf38?auto=format&fit=crop&w=640&q=80',
+      tuna_salad: 'https://images.unsplash.com/photo-1546069901-d5bfd2cbfb1f?auto=format&fit=crop&w=640&q=80',
+
+      // Salads
+      green_salad: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=640&q=80',
+      tabbouleh: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=640&q=80',
+      caprese: 'https://images.unsplash.com/photo-1592417817098-8fd3d9eb14a5?auto=format&fit=crop&w=640&q=80',
+      coleslaw: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=640&q=80',
+      pasta_salad: 'https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=640&q=80',
+      greek_salad: 'https://images.unsplash.com/photo-1551248429-40975aa4de74?auto=format&fit=crop&w=640&q=80',
+      bean_salad: 'https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?auto=format&fit=crop&w=640&q=80',
+      potato_salad: 'https://images.unsplash.com/photo-1623428187969-5da2dcea5ebf?auto=format&fit=crop&w=640&q=80',
+      rocca_salad: 'https://images.unsplash.com/photo-1607532941433-304659e8198a?auto=format&fit=crop&w=640&q=80',
+
+      // Main Courses - Chicken
+      chicken_curry: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=640&q=80',
+      butter_chicken: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=640&q=80',
+      roasted_chicken: 'https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=640&q=80',
+      grilled_chicken: 'https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=640&q=80',
+      shish_tawook: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=640&q=80',
+      chicken_wings: 'https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=640&q=80',
+      chicken_fingers: 'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=640&q=80',
+      shawarma: 'https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=640&q=80',
+      chicken_biryani: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=640&q=80',
+      chicken_burger: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=640&q=80',
+      chicken_tagine: 'https://images.unsplash.com/photo-1511690656952-34342bb7c2f2?auto=format&fit=crop&w=640&q=80',
+      chicken_fajita: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=640&q=80',
+
+      // Main Courses - Beef, Lamb, Seafood
+      meatballs: 'https://images.unsplash.com/photo-1529042410759-befb1204b468?auto=format&fit=crop&w=640&q=80',
+      kofta: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=640&q=80',
+      beef_stew: 'https://images.unsplash.com/photo-1534939561126-855b8675edd7?auto=format&fit=crop&w=640&q=80',
+      beef_stroganoff: 'https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=640&q=80',
+      baked_fish: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=640&q=80',
+      fish_finger: 'https://images.unsplash.com/photo-1579208030886-b937da0925dc?auto=format&fit=crop&w=640&q=80',
+      prawns: 'https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&fit=crop&w=640&q=80',
+      hotdog: 'https://images.unsplash.com/photo-1612392062631-94dd858cba88?auto=format&fit=crop&w=640&q=80',
+
+      // Rice, Pasta, Sides, Veg
+      white_rice: 'https://images.unsplash.com/photo-1516684732162-798a0062be99?auto=format&fit=crop&w=640&q=80',
+      spiced_rice: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=640&q=80',
+      lasagna: 'https://images.unsplash.com/photo-1574894709920-11b28e7367e3?auto=format&fit=crop&w=640&q=80',
+      spaghetti: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=640&q=80',
+      mac_cheese: 'https://images.unsplash.com/photo-1543339494-b4cd4f7ba686?auto=format&fit=crop&w=640&q=80',
+      noodles: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=640&q=80',
+      samboussa: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=640&q=80',
+      pizza: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=640&q=80',
+      potato_roasted: 'https://images.unsplash.com/photo-1596560548464-f010549b84d7?auto=format&fit=crop&w=640&q=80',
+      potato_mashed: 'https://images.unsplash.com/photo-1623238913973-21e45cced554?auto=format&fit=crop&w=640&q=80',
+      veg_stew: 'https://images.unsplash.com/photo-1572453800999-e8d2d1589b7c?auto=format&fit=crop&w=640&q=80',
+      grilled_veg: 'https://images.unsplash.com/photo-1590779033100-9f60a05a013d?auto=format&fit=crop&w=640&q=80',
+      cauliflower: 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=640&q=80',
+
+      // Breakfast Hot
+      eggs_fried: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=640&q=80',
+      shakshuka: 'https://images.unsplash.com/photo-1590412200988-a436970781fa?auto=format&fit=crop&w=640&q=80',
+      omelet: 'https://images.unsplash.com/photo-1510693206972-df098062cb71?auto=format&fit=crop&w=640&q=80',
+      pancake: 'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=640&q=80',
+      oatmeal: 'https://images.unsplash.com/photo-1517673132405-a56a62b18caf?auto=format&fit=crop&w=640&q=80',
+      falafel: 'https://images.unsplash.com/photo-1593001874117-c99c800e3eb7?auto=format&fit=crop&w=640&q=80',
+      quesadilla: 'https://images.unsplash.com/photo-1618040996337-56904b7850b9?auto=format&fit=crop&w=640&q=80',
+      sausage: 'https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=640&q=80',
+      foul: 'https://images.unsplash.com/photo-1546548970-71785318a17b?auto=format&fit=crop&w=640&q=80',
+      balalit: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=640&q=80',
+      fatayer: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=640&q=80',
+
+      // Desserts
+      chocolate_cake: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=640&q=80',
+      fruit_tart: 'https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=640&q=80',
+      fruit_gateaux: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=640&q=80',
+      creme_brulee: 'https://images.unsplash.com/photo-1470124182917-cc6e71b22ecc?auto=format&fit=crop&w=640&q=80',
+      arabic_sweet: 'https://images.unsplash.com/photo-1579372786545-d24232daf58c?auto=format&fit=crop&w=640&q=80',
+      pudding: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=640&q=80',
+      pastry_sweet: 'https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=640&q=80',
+
+      // Fixed Items
+      butter_jam: 'https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?auto=format&fit=crop&w=640&q=80',
+      cheese_labneh: 'https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?auto=format&fit=crop&w=640&q=80',
+      cucumber_tomato: 'https://images.unsplash.com/photo-1566385101142-198a0c589585?auto=format&fit=crop&w=640&q=80',
+      water: 'https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=640&q=80',
+      juice: 'https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=640&q=80',
+      karak_tea: 'https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=640&q=80',
+      soft_drinks: 'https://images.unsplash.com/photo-1581006852262-e4307cf6283a?auto=format&fit=crop&w=640&q=80',
+      milk: 'https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=640&q=80',
+      bread: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=640&q=80',
+      toast: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=640&q=80',
+      baguette: 'https://images.unsplash.com/photo-1549931319-a545dcf3bc73?auto=format&fit=crop&w=640&q=80',
+      cereal: 'https://images.unsplash.com/photo-1521483451569-e33803c0330c?auto=format&fit=crop&w=640&q=80',
+      fruit_basket: 'https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=640&q=80',
+      croissant: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=640&q=80',
+    };
+
+    // Secondary reliable fallback photos per category (TheMealDB CDN)
+    const CATEGORY_FALLBACKS = {
+      main: 'https://www.themealdb.com/images/media/meals/wyxwsp1486979827.jpg',
+      soup: 'https://www.themealdb.com/images/media/meals/58oia61564916529.jpg',
+      appetizer: 'https://www.themealdb.com/images/media/meals/4er7mj1598733193.jpg',
+      salad: 'https://www.themealdb.com/images/media/meals/wvqpwt1468339226.jpg',
+      dessert: 'https://www.themealdb.com/images/media/meals/tqtywx1468317395.jpg',
+      breakfast_hot: 'https://www.themealdb.com/images/media/meals/g373701551450225.jpg',
+      fixed: 'https://www.themealdb.com/images/media/meals/1525876468.jpg',
+    };
+
+    /* =========================================================================
+       2. COMPLETE TRILINGUAL DISH DICTIONARY (100% OF MENU ITEMS)
+       ========================================================================= */
+    const DISHES = {
+      // ---------- BREAKFAST HOT ITEMS ----------
+      b_eggs_fried: {
+        en: 'Boiled / Fried Eggs', fa: 'تخم‌مرغ آب‌پز / نیمرو', ar: 'بيض مسلوق / مقلي',
+        img: PHOTO_POOL.eggs_fried, cat: 'breakfast_hot', tags: ['veg'],
+        desc: { fa: 'تخم‌مرغ تازه صبحانه به انتخاب شما به‌صورت آب‌پز یا نیمروی طلایی.', ar: 'بيض طازج للفطور مسلوق أو مقلي حسب اختيارك.', en: 'Fresh breakfast eggs prepared boiled or pan-fried to order.' }
+      },
+      b_eggs_shakshuka: {
+        en: 'Boiled Eggs / Shakshuka', fa: 'تخم‌مرغ آب‌پز / شاکشوکا', ar: 'بيض مسلوق / شكشوكة',
+        img: PHOTO_POOL.shakshuka, cat: 'breakfast_hot', tags: ['veg'],
+        desc: { fa: 'شاکشوکا عربی خوش‌عطر با سس گوجه‌فرنگی، فلفل دلمه‌ای و ادویه‌های گرم.', ar: 'شكشوكة شرقية غنية بصلصة الطماطم والفلفل والتوابل العطرية.', en: 'Spiced Middle Eastern shakshuka simmered in rich tomato & pepper sauce.' }
+      },
+      b_eggs_scrambled: {
+        en: 'Boiled / Scrambled Eggs', fa: 'تخم‌مرغ آب‌پز / تخم‌مرغ همزده', ar: 'بيض مسلوق / بيض مخفوق',
+        img: PHOTO_POOL.omelet, cat: 'breakfast_hot', tags: ['veg'],
+        desc: { fa: 'تخم‌مرغ همزده نرم و کره‌ای یا تخم‌مرغ آب‌پز تازه.', ar: 'بيض مخفوق كريمي طري أو بيض مسلوق طازج.', en: 'Fluffy, creamy scrambled eggs or classic boiled eggs.' }
+      },
+      b_eggs_cheese_omelet: {
+        en: 'Boiled Eggs / Cheese Omelet', fa: 'تخم‌مرغ آب‌پز / املت پنیر', ar: 'بيض مسلوق / أومليت بالجبن',
+        img: PHOTO_POOL.omelet, cat: 'breakfast_hot', tags: ['veg'],
+        desc: { fa: 'املت پفکی گرم با پنیر آب‌شده و عطر کره.', ar: 'أومليت ساخن محشو بالجبن الذائب.', en: 'Fluffy warm omelet folded with melted cheese.' }
+      },
+      b_eggs_classic_omelet: {
+        en: 'Boiled Egg / Classic Omelet', fa: 'تخم‌مرغ آب‌پز / املت کلاسیک', ar: 'بيض مسلوق / أومليت كلاسيكي',
+        img: PHOTO_POOL.omelet, cat: 'breakfast_hot', tags: ['veg']
+      },
+      b_eggs_fried_cheese: {
+        en: 'Boiled / Fried Eggs w/ Cheese', fa: 'تخم‌مرغ آب‌پز / نیمرو با پنیر', ar: 'بيض مسلوق / بيض مقلي بالجبن',
+        img: PHOTO_POOL.eggs_fried, cat: 'breakfast_hot', tags: ['veg']
+      },
+      b_eggs_sunny: {
+        en: 'Boiled / Sunny Side Up Eggs', fa: 'تخم‌مرغ آب‌پز / نیمرو عسلی', ar: 'بيض مسلوق / بيض عيون',
+        img: PHOTO_POOL.eggs_fried, cat: 'breakfast_hot', tags: ['veg']
+      },
+      b_eggs_mushroom_omelet: {
+        en: 'Boiled Eggs / Mushroom Omelet', fa: 'تخم‌مرغ آب‌پز / املت قارچ', ar: 'بيض مسلوق / أومليت بالفطر',
+        img: PHOTO_POOL.omelet, cat: 'breakfast_hot', tags: ['veg']
+      },
+      b_eggs_greek_omelet: {
+        en: 'Boiled Egg / Greek Omelet', fa: 'تخم‌مرغ آب‌پز / املت یونانی', ar: 'بيض مسلوق / أومليت يوناني',
+        img: PHOTO_POOL.omelet, cat: 'breakfast_hot', tags: ['veg']
+      },
+      chicken_sausages: {
+        en: 'Chicken Sausages', fa: 'سوسیس مرغ', ar: 'نقانق دجاج',
+        img: PHOTO_POOL.sausage, cat: 'breakfast_hot', tags: ['chicken']
+      },
+      chicken_sausage_carrots: {
+        en: 'Chicken Sausage with Carrots', fa: 'سوسیس مرغ با هویج', ar: 'نقانق دجاج مع الجزر',
+        img: PHOTO_POOL.sausage, cat: 'breakfast_hot', tags: ['chicken']
+      },
+      balalit_eggs: {
+        en: 'Balalit with Eggs', fa: 'بلالیط با تخم‌مرغ', ar: 'بلاليط مع البيض',
+        img: PHOTO_POOL.balalit, cat: 'breakfast_hot', tags: ['sweet', 'veg'],
+        desc: { fa: 'صبحانه اصیل خلیجی با رشته ورمیشل زعفرانی و هل همراه با املت نازک.', ar: 'فطور خليجي تقليدي من الشعيرية بالزعفران والهيل مع طبقة بيض مقلي.', en: 'Traditional Gulf sweet saffron & cardamom vermicelli topped with omelet.' }
+      },
+      chicken_liver: {
+        en: 'Chicken Liver', fa: 'جگر مرغ', ar: 'كبدة دجاج',
+        img: PHOTO_POOL.beef_stew, cat: 'breakfast_hot', tags: ['chicken']
+      },
+      mashed_potato: {
+        en: 'Mashed Potato', fa: 'پوره سیب‌زمینی', ar: 'بطاطا مهروسة',
+        img: PHOTO_POOL.potato_mashed, cat: 'main', tags: ['veg']
+      },
+      falafel_sandwich: {
+        en: 'Falafel Sandwich', fa: 'ساندویچ فلافل', ar: 'ساندويتش فلافل',
+        img: PHOTO_POOL.falafel, cat: 'breakfast_hot', tags: ['veg', 'fried']
+      },
+      falafel_wrap: {
+        en: 'Falafel Wrap', fa: 'رپ فلافل', ar: 'راب فلافل',
+        img: PHOTO_POOL.falafel, cat: 'breakfast_hot', tags: ['veg', 'fried']
+      },
+      pancake: {
+        en: 'Pancake', fa: 'پنکیک', ar: 'بان كيك',
+        img: PHOTO_POOL.pancake, cat: 'breakfast_hot', tags: ['sweet', 'veg']
+      },
+      sauteed_potato: {
+        en: 'Sautéed Potato', fa: 'سیب‌زمینی تفت‌داده', ar: 'بطاطا سوتيه',
+        img: PHOTO_POOL.potato_roasted, cat: 'breakfast_hot', tags: ['veg']
+      },
+      foul_tomato: {
+        en: 'Foul with Tomato', fa: 'فول (باقلا) با گوجه', ar: 'فول بالطماطم',
+        img: PHOTO_POOL.foul, cat: 'breakfast_hot', tags: ['veg']
+      },
+      foul_medames: {
+        en: 'Foul Medames', fa: 'فول مدمس', ar: 'فول مدمس',
+        img: PHOTO_POOL.foul, cat: 'breakfast_hot', tags: ['veg']
+      },
+      sauteed_veg: {
+        en: 'Sauteed Veg', fa: 'سبزیجات تفت‌داده', ar: 'خضار سوتيه',
+        img: PHOTO_POOL.grilled_veg, cat: 'main', tags: ['veg']
+      },
+      assorted_fatayer: {
+        en: 'Assorted Fatayer', fa: 'فطایر مخلوط', ar: 'فطائر مشكلة',
+        img: PHOTO_POOL.fatayer, cat: 'breakfast_hot', tags: ['veg']
+      },
+      chicken_wrap: {
+        en: 'Chicken Wrap', fa: 'رپ مرغ', ar: 'راب دجاج',
+        img: PHOTO_POOL.shawarma, cat: 'breakfast_hot', tags: ['chicken']
+      },
+      oatmeal_milk: {
+        en: 'Oatmeal with Milk', fa: 'اوتمیل با شیر', ar: 'شوفان بالحليب',
+        img: PHOTO_POOL.oatmeal, cat: 'breakfast_hot', tags: ['veg', 'sweet']
+      },
+      veggie_quesadilla: {
+        en: 'Veggie Quesadilla', fa: 'کسادیا سبزیجات', ar: 'كاساديا خضار',
+        img: PHOTO_POOL.quesadilla, cat: 'breakfast_hot', tags: ['veg']
+      },
+      potato_rosti: {
+        en: 'Potato Rosti', fa: 'سیب‌زمینی روستی', ar: 'بطاطا روستي',
+        img: PHOTO_POOL.potato_roasted, cat: 'breakfast_hot', tags: ['veg', 'fried']
+      },
+      hot_dog_rolls: {
+        en: 'Hot Dog Rolls', fa: 'رول هات‌داگ', ar: 'رول هوت دوج',
+        img: PHOTO_POOL.hotdog, cat: 'breakfast_hot', tags: ['beef']
+      },
+
+      // ---------- SOUPS ----------
+      lentil_soup: {
+        en: 'Lentil Soup', fa: 'سوپ عدس', ar: 'شوربة عدس',
+        img: PHOTO_POOL.lentil_soup, cat: 'soup', tags: ['veg'],
+        desc: { fa: 'سوپ عدس قرمز شرقی غلیظ با عطر زیره و لیمو تازه.', ar: 'شوربة عدس شرقية غنية بالكمون والليمون الطازج.', en: 'Velvety spiced Middle Eastern red lentil soup with cumin & lemon.' }
+      },
+      harira_soup: {
+        en: 'Harira Soup', fa: 'سوپ حریره', ar: 'شوربة حريرة',
+        img: PHOTO_POOL.harira_soup, cat: 'soup', tags: ['veg'],
+        desc: { fa: 'سوپ سنتی مراکشی با گوجه‌فرنگی، نخود، عدس و سبزیجات معطر.', ar: 'شوربة مغربية تقليدية بالطماطم والحمص والعدس والأعشاب.', en: 'Traditional Moroccan soup with tomatoes, chickpeas, lentils & fresh herbs.' }
+      },
+      chicken_corn_soup: {
+        en: 'Chicken Corn Soup', fa: 'سوپ مرغ و ذرت', ar: 'شوربة الدجاج بالذرة',
+        img: PHOTO_POOL.chicken_corn_soup, cat: 'soup', tags: ['chicken']
+      },
+      mushroom_soup: {
+        en: 'Mushroom Soup', fa: 'سوپ قارچ', ar: 'شوربة الفطر',
+        img: PHOTO_POOL.cream_soup, cat: 'soup', tags: ['veg']
+      },
+      chicken_vermicelli_soup: {
+        en: 'Chicken Vermicelli Soup', fa: 'سوپ مرغ و ورمیشل', ar: 'شوربة دجاج بالشعيرية',
+        img: PHOTO_POOL.vermicelli_soup, cat: 'soup', tags: ['chicken']
+      },
+      potato_soup: {
+        en: 'Potato Soup', fa: 'سوپ سیب‌زمینی', ar: 'شوربة البطاطا',
+        img: PHOTO_POOL.potato_soup, cat: 'soup', tags: ['veg']
+      },
+      vermicelli_soup: {
+        en: 'Vermicelli Soup', fa: 'سوپ ورمیشل', ar: 'شوربة الشعيرية',
+        img: PHOTO_POOL.vermicelli_soup, cat: 'soup', tags: ['veg']
+      },
+
+      // ---------- COLD APPETIZERS (150g) ----------
+      lentil_rice_salad: {
+        en: 'Lentil Rice Salad', fa: 'سالاد عدس و برنج', ar: 'سلطة العدس والأرز',
+        img: PHOTO_POOL.bean_salad, cat: 'appetizer', tags: ['veg']
+      },
+      muhammara: {
+        en: 'Muhammara', fa: 'محمره', ar: 'محمرة',
+        img: PHOTO_POOL.muhammara, cat: 'appetizer', tags: ['veg'],
+        desc: { fa: 'دیپ اصیل شامی از فلفل قرمز کبابی، گردو و رب انار.', ar: 'مقبل شامي أصيل من الفلفل الأحمر المشوي والجوز ودبس الرمان.', en: 'Levantine roasted red pepper & walnut dip with pomegranate molasses.' }
+      },
+      hummus_tahina: {
+        en: 'Hummus Tahina', fa: 'حمص با ارده', ar: 'حمص بالطحينة',
+        img: PHOTO_POOL.hummus, cat: 'appetizer', tags: ['veg']
+      },
+      hummus: {
+        en: 'Hummus', fa: 'حمص', ar: 'حمص',
+        img: PHOTO_POOL.hummus, cat: 'appetizer', tags: ['veg']
+      },
+      hummus_pesto: {
+        en: 'Hummus Pesto', fa: 'حمص پستو', ar: 'حمص بالبيستو',
+        img: PHOTO_POOL.hummus, cat: 'appetizer', tags: ['veg']
+      },
+      arabic_pickles: {
+        en: 'Arabic Pickles', fa: 'ترشی عربی', ar: 'مخلل عربي مشكل',
+        img: PHOTO_POOL.pickles, cat: 'appetizer', tags: ['veg']
+      },
+      pickled_vegetables: {
+        en: 'Pickled Vegetables', fa: 'ترشی سبزیجات', ar: 'خضار مخللة',
+        img: PHOTO_POOL.pickles, cat: 'appetizer', tags: ['veg']
+      },
+      babaganouj: {
+        en: 'Babaganouj', fa: 'باباغنوج', ar: 'بابا غنوج',
+        img: PHOTO_POOL.babaganouj, cat: 'appetizer', tags: ['veg']
+      },
+      smoked_turkey_roll: {
+        en: 'Smoked Turkey Roll', fa: 'رول بوقلمون دودی', ar: 'رول الديك الرومي المدخن',
+        img: PHOTO_POOL.cold_cuts, cat: 'appetizer', tags: ['chicken']
+      },
+      smoked_chicken_sliced: {
+        en: 'Smoked Chicken Sliced', fa: 'مرغ دودی اسلایس‌شده', ar: 'شرائح الدجاج المدخن',
+        img: PHOTO_POOL.cold_cuts, cat: 'appetizer', tags: ['chicken']
+      },
+      eggplant_moutabal: {
+        en: 'Eggplant Moutabal', fa: 'متبل بادمجان', ar: 'متبل باذنجان',
+        img: PHOTO_POOL.babaganouj, cat: 'appetizer', tags: ['veg']
+      },
+      moutabal: {
+        en: 'Moutabal', fa: 'متبل', ar: 'متبل',
+        img: PHOTO_POOL.babaganouj, cat: 'appetizer', tags: ['veg']
+      },
+      marrow_moutabal: {
+        en: 'Marrow Moutabal', fa: 'متبل کدو', ar: 'متبل كوسا',
+        img: PHOTO_POOL.babaganouj, cat: 'appetizer', tags: ['veg']
+      },
+      rahab_moutabal: {
+        en: 'Rahab Moutabal', fa: 'متبل راهب', ar: 'متبل الراهب',
+        img: PHOTO_POOL.babaganouj, cat: 'appetizer', tags: ['veg']
+      },
+      beetroot_moutabal: {
+        en: 'Beetroot Moutabal', fa: 'متبل چغندر', ar: 'متبل شمندر',
+        img: PHOTO_POOL.beetroot_dip, cat: 'appetizer', tags: ['veg']
+      },
+      mix_olives: {
+        en: 'Mix Olives', fa: 'میکس زیتون', ar: 'زيتون مشكل',
+        img: PHOTO_POOL.olives, cat: 'appetizer', tags: ['veg']
+      },
+      marinated_sliced_olives: {
+        en: 'Marinated Sliced Olives', fa: 'زیتون اسلایس‌شده مزه‌دار', ar: 'شرائح زيتون متبلة',
+        img: PHOTO_POOL.olives, cat: 'appetizer', tags: ['veg']
+      },
+      roast_beef_carpaccio: {
+        en: 'Roast Beef Carpaccio', fa: 'کارپاچو گوشت', ar: 'كارباتشيو اللحم المشوي',
+        img: PHOTO_POOL.cold_cuts, cat: 'appetizer', tags: ['beef']
+      },
+      raita_cucumber: {
+        en: 'Raita with Cucumber', fa: 'رایتا با خیار', ar: 'رايتا بالخيار',
+        img: PHOTO_POOL.tzatziki, cat: 'appetizer', tags: ['veg']
+      },
+      tuna_nicoise: {
+        en: 'Tuna Nicoise Salad', fa: 'سالاد تن نیسواز', ar: 'سلطة التونة نيسواز',
+        img: PHOTO_POOL.tuna_salad, cat: 'appetizer', tags: ['seafood']
+      },
+      tabbouleh: {
+        en: 'Tabbouleh', fa: 'تبوله', ar: 'تبولة',
+        img: PHOTO_POOL.tabbouleh, cat: 'appetizer', tags: ['veg']
+      },
+      chicken_terrine: {
+        en: 'Chicken Terrine', fa: 'ترین مرغ', ar: 'تيرين الدجاج',
+        img: PHOTO_POOL.cold_cuts, cat: 'appetizer', tags: ['chicken']
+      },
+      tzatziki: {
+        en: 'Tzatziki', fa: 'تزاتزیکی', ar: 'تزاتزيكي',
+        img: PHOTO_POOL.tzatziki, cat: 'appetizer', tags: ['veg']
+      },
+      roasted_pepper_dip: {
+        en: 'Roasted Pepper Dip', fa: 'دیپ فلفل کبابی', ar: 'غموس الفلفل المشوي',
+        img: PHOTO_POOL.muhammara, cat: 'appetizer', tags: ['veg']
+      },
+      marinated_artichokes: {
+        en: 'Marinated Artichokes', fa: 'کنگر فرنگی مزه‌دار', ar: 'خرشوف متبل',
+        img: PHOTO_POOL.pickles, cat: 'appetizer', tags: ['veg']
+      },
+      labneh_zaatar: {
+        en: 'Labneh with Zaatar', fa: 'لبنه با زعتر', ar: 'لبنة بالزعتر',
+        img: PHOTO_POOL.tzatziki, cat: 'appetizer', tags: ['veg']
+      },
+      chickpeas_app: {
+        en: 'Chickpeas', fa: 'نخود مزه‌دار', ar: 'حمص حب متبل',
+        img: PHOTO_POOL.bean_salad, cat: 'appetizer', tags: ['veg']
+      },
+
+      // ---------- SALADS (150g) ----------
+      corn_beans_salad: {
+        en: 'Corn & Beans Salad', fa: 'سالاد ذرت و لوبیا', ar: 'سلطة الذرة والفاصوليا',
+        img: PHOTO_POOL.bean_salad, cat: 'salad', tags: ['veg']
+      },
+      rocket_parmesan_salad: {
+        en: 'Rocket & Parmesan Salad', fa: 'سالاد روکولا و پارمزان', ar: 'سلطة الجرجير والبارميزان',
+        img: PHOTO_POOL.rocca_salad, cat: 'salad', tags: ['veg']
+      },
+      rocca_salad: {
+        en: 'Rocca Salad', fa: 'سالاد روکولا', ar: 'سلطة الجرجير',
+        img: PHOTO_POOL.rocca_salad, cat: 'salad', tags: ['veg']
+      },
+      fattoush_salad: {
+        en: 'Fattoush Salad', fa: 'سالاد فتوش', ar: 'سلطة فتوش',
+        img: PHOTO_POOL.greek_salad, cat: 'salad', tags: ['veg']
+      },
+      black_olives_salad: {
+        en: 'Black Olives Salad', fa: 'سالاد زیتون سیاه', ar: 'سلطة الزيتون الأسود',
+        img: PHOTO_POOL.olives, cat: 'salad', tags: ['veg']
+      },
+      coleslaw_salad: {
+        en: 'Coleslaw Salad', fa: 'سالاد کلم (کولسلا)', ar: 'سلطة كول سلو',
+        img: PHOTO_POOL.coleslaw, cat: 'salad', tags: ['veg']
+      },
+      quinoa_tabouleh: {
+        en: 'Quinoa Tabouleh', fa: 'تبوله کینوا', ar: 'تبولة الكينوا',
+        img: PHOTO_POOL.tabbouleh, cat: 'salad', tags: ['veg']
+      },
+      mushroom_salad: {
+        en: 'Mushroom Salad', fa: 'سالاد قارچ', ar: 'سلطة الفطر',
+        img: PHOTO_POOL.green_salad, cat: 'salad', tags: ['veg']
+      },
+      garden_salad: {
+        en: 'Garden Salad', fa: 'سالاد گاردن', ar: 'سلطة جاردن',
+        img: PHOTO_POOL.green_salad, cat: 'salad', tags: ['veg']
+      },
+      lentil_salad: {
+        en: 'Lentil Salad', fa: 'سالاد عدس', ar: 'سلطة العدس',
+        img: PHOTO_POOL.bean_salad, cat: 'salad', tags: ['veg']
+      },
+      russian_salad: {
+        en: 'Russian Salad', fa: 'سالاد روسی', ar: 'السلطة الروسية',
+        img: PHOTO_POOL.potato_salad, cat: 'salad', tags: ['veg']
+      },
+      exotic_salad: {
+        en: 'Exotic Salad', fa: 'سالاد اگزوتیک', ar: 'سلطة استوائية',
+        img: PHOTO_POOL.green_salad, cat: 'salad', tags: ['veg']
+      },
+      chickpeas_salad: {
+        en: 'Chickpeas Salad', fa: 'سالاد نخود', ar: 'سلطة الحمص',
+        img: PHOTO_POOL.bean_salad, cat: 'salad', tags: ['veg']
+      },
+      caprese_salad: {
+        en: 'Caprese Salad', fa: 'سالاد کاپرزه', ar: 'سلطة كابريزي',
+        img: PHOTO_POOL.caprese, cat: 'salad', tags: ['veg']
+      },
+      moroccan_salad: {
+        en: 'Moroccan Salad', fa: 'سالاد مراکشی', ar: 'السلطة المغربية',
+        img: PHOTO_POOL.greek_salad, cat: 'salad', tags: ['veg']
+      },
+      asian_slaw: {
+        en: 'Asian Slaw', fa: 'سالاد کلم آسیایی', ar: 'سلطة الملفوف الآسيوية',
+        img: PHOTO_POOL.coleslaw, cat: 'salad', tags: ['veg']
+      },
+      greek_salad: {
+        en: 'Greek Salad', fa: 'سالاد یونانی', ar: 'السلطة اليونانية',
+        img: PHOTO_POOL.greek_salad, cat: 'salad', tags: ['veg']
+      },
+      waldorf_salad: {
+        en: 'Waldorf Salad', fa: 'سالاد والدورف', ar: 'سلطة والدورف',
+        img: PHOTO_POOL.coleslaw, cat: 'salad', tags: ['veg']
+      },
+      tomato_cucumber_salad: {
+        en: 'Tomato & Cucumber Salad', fa: 'سالاد گوجه و خیار', ar: 'سلطة الطماطم والخيار',
+        img: PHOTO_POOL.greek_salad, cat: 'salad', tags: ['veg']
+      },
+      bulgur_salad: {
+        en: 'Bulgur Salad', fa: 'سالاد بلغور', ar: 'سلطة البرغل',
+        img: PHOTO_POOL.tabbouleh, cat: 'salad', tags: ['veg']
+      },
+      oriental_salad: {
+        en: 'Oriental Salad', fa: 'سالاد شرقی', ar: 'السلطة الشرقية',
+        img: PHOTO_POOL.greek_salad, cat: 'salad', tags: ['veg']
+      },
+      mix_green_salad: {
+        en: 'Mix Green Salad', fa: 'سالاد سبز مخلوط', ar: 'سلطة خضراء مشكلة',
+        img: PHOTO_POOL.green_salad, cat: 'salad', tags: ['veg']
+      },
+      red_cabbage_slaw: {
+        en: 'Red Cabbage Slaw', fa: 'سالاد کلم قرمز', ar: 'سلطة الملفوف الأحمر',
+        img: PHOTO_POOL.coleslaw, cat: 'salad', tags: ['veg']
+      },
+      green_salad: {
+        en: 'Green Salad', fa: 'سالاد سبز', ar: 'سلطة خضراء',
+        img: PHOTO_POOL.green_salad, cat: 'salad', tags: ['veg']
+      },
+      sweet_corn_salad: {
+        en: 'Sweet Corn Salad', fa: 'سالاد ذرت شیرین', ar: 'سلطة الذرة الحلوة',
+        img: PHOTO_POOL.bean_salad, cat: 'salad', tags: ['veg']
+      },
+      cabbage_apple_slaw: {
+        en: 'Cabbage & Apple Slaw', fa: 'سالاد کلم و سیب', ar: 'سلطة الملفوف والتفاح',
+        img: PHOTO_POOL.coleslaw, cat: 'salad', tags: ['veg']
+      },
+      pasta_salad: {
+        en: 'Pasta Salad', fa: 'سالاد پاستا', ar: 'سلطة الباستا',
+        img: PHOTO_POOL.pasta_salad, cat: 'salad', tags: ['veg', 'pasta_rice']
+      },
+      couscous_salad: {
+        en: 'Couscous Salad', fa: 'سالاد کوسکوس', ar: 'سلطة الكسكس',
+        img: PHOTO_POOL.tabbouleh, cat: 'salad', tags: ['veg']
+      },
+      carrot_raisins_salad: {
+        en: 'Carrot & Raisins Salad', fa: 'سالاد هویج و کشمش', ar: 'سلطة الجزر والزبيب',
+        img: PHOTO_POOL.coleslaw, cat: 'salad', tags: ['veg']
+      },
+      italian_salad: {
+        en: 'Italian Salad', fa: 'سالاد ایتالیایی', ar: 'السلطة الإيطالية',
+        img: PHOTO_POOL.caprese, cat: 'salad', tags: ['veg']
+      },
+      potato_salad: {
+        en: 'Potato Salad', fa: 'سالاد سیب‌زمینی', ar: 'سلطة البطاطا',
+        img: PHOTO_POOL.potato_salad, cat: 'salad', tags: ['veg']
+      },
+      lentil_tomato_salad: {
+        en: 'Lentil & Tomato Salad', fa: 'سالاد عدس و گوجه', ar: 'سلطة العدس والطماطم',
+        img: PHOTO_POOL.bean_salad, cat: 'salad', tags: ['veg']
+      },
+      poke_salad: {
+        en: 'Poke Salad', fa: 'سالاد پوکه', ar: 'سلطة البوكي',
+        img: PHOTO_POOL.tuna_salad, cat: 'salad', tags: ['veg']
+      },
+      mix_veg_salad: {
+        en: 'Mix Veg Salad', fa: 'سالاد میکس سبزیجات', ar: 'سلطة الخضار المشكلة',
+        img: PHOTO_POOL.green_salad, cat: 'salad', tags: ['veg']
+      },
+      red_beans_salad: {
+        en: 'Red Beans Salad', fa: 'سالاد لوبیا قرمز', ar: 'سلطة الفاصوليا الحمراء',
+        img: PHOTO_POOL.bean_salad, cat: 'salad', tags: ['veg']
+      },
+      raita_salad: {
+        en: 'Raita Salad', fa: 'سالاد رایتا', ar: 'سلطة الرايتا',
+        img: PHOTO_POOL.tzatziki, cat: 'salad', tags: ['veg']
+      },
+
+      // ---------- MAIN COURSES (250g) ----------
+      chicken_curry: {
+        en: 'Chicken Curry', fa: 'مرغ کاری', ar: 'دجاج بالكاري',
+        img: PHOTO_POOL.chicken_curry, cat: 'main', tags: ['chicken'],
+        desc: { fa: 'تکه‌های لطیف مرغ پخته‌شده در سس کاری معطر با ادویه‌های هندی.', ar: 'قطع دجاج طرية مطبوخة في صلصة الكاري الغنية بالتوابل.', en: 'Tender chicken pieces simmered in a fragrant spiced curry sauce.' }
+      },
+      chicken_butter: {
+        en: 'Chicken Butter', fa: 'مرغ کره‌ای (باتر چیکن)', ar: 'دجاج بالزبدة (بتر تشيكن)',
+        img: PHOTO_POOL.butter_chicken, cat: 'main', tags: ['chicken'],
+        desc: { fa: 'غذای محبوب هندی شامل تکه‌های مرغ در سس کره‌ای، گوجه‌فرنگی و خامه معطر.', ar: 'طبق هندي شهير من الدجاج في صلصة الزبدة والطماطم الكريمية المتبلة.', en: 'Classic Indian butter chicken in velvety spiced tomato-butter cream sauce.' }
+      },
+      senia_beef_kofta: {
+        en: 'Senia Beef Kofta', fa: 'سینیه کوفته گوشت', ar: 'صينية كفتة لحم',
+        img: PHOTO_POOL.kofta, cat: 'main', tags: ['beef'],
+        desc: { fa: 'کوفته گوشت تنوری عربی در سینی با سس خوش‌طعم و سبزیجات.', ar: 'كفتة لحم مشوية بالفرن على الطريقة العربية مع الصلصة.', en: 'Oven-baked spiced beef kofta tray with savory Arabic seasonings.' }
+      },
+      white_rice: {
+        en: 'White Rice', fa: 'برنج سفید', ar: 'أرز أبيض',
+        img: PHOTO_POOL.white_rice, cat: 'main', tags: ['pasta_rice', 'veg']
+      },
+      steamed_rice: {
+        en: 'Steamed Rice', fa: 'برنج بخارپز', ar: 'أرز على البخار',
+        img: PHOTO_POOL.white_rice, cat: 'main', tags: ['pasta_rice', 'veg']
+      },
+      yellow_rice: {
+        en: 'Yellow Rice', fa: 'برنج زرد (زعفرانی/ادویه‌دار)', ar: 'أرز أصفر',
+        img: PHOTO_POOL.spiced_rice, cat: 'main', tags: ['pasta_rice', 'veg']
+      },
+      saffron_rice: {
+        en: 'Saffron Rice', fa: 'برنج زعفرانی', ar: 'أرز بالزعفران',
+        img: PHOTO_POOL.spiced_rice, cat: 'main', tags: ['pasta_rice', 'veg']
+      },
+      vermicelli_rice: {
+        en: 'Vermicelli Rice', fa: 'برنج ورمیشل', ar: 'أرز بالشعيرية',
+        img: PHOTO_POOL.white_rice, cat: 'main', tags: ['pasta_rice', 'veg'],
+        desc: { fa: 'پلو سفید معطر مخلوط با رشته‌های نازک ورمیشل تفت‌داده شده به رنگ طلایی.', ar: 'أرز أبيض مفلفل ممزوج بالشعيرية المحمصة الذهبية.', en: 'Fluffy steamed rice cooked with golden toasted vermicelli noodles.' }
+      },
+      oriental_rice: {
+        en: 'Oriental Rice', fa: 'برنج شرقی', ar: 'أرز شرقي',
+        img: PHOTO_POOL.spiced_rice, cat: 'main', tags: ['pasta_rice', 'veg']
+      },
+      fried_rice: {
+        en: 'Fried Rice', fa: 'برنج سرخ‌شده', ar: 'أرز مقلي',
+        img: PHOTO_POOL.spiced_rice, cat: 'main', tags: ['pasta_rice', 'veg']
+      },
+      vegetable_rice: {
+        en: 'Vegetable Rice', fa: 'برنج سبزیجات', ar: 'أرز بالخضار',
+        img: PHOTO_POOL.spiced_rice, cat: 'main', tags: ['pasta_rice', 'veg']
+      },
+      vegetable_biryani: {
+        en: 'Vegetable Biryani', fa: 'بریانی سبزیجات', ar: 'برياني خضار',
+        img: PHOTO_POOL.chicken_biryani, cat: 'main', tags: ['pasta_rice', 'veg']
+      },
+      biryani_rice: {
+        en: 'Biryani Rice', fa: 'برنج بریانی', ar: 'أرز برياني',
+        img: PHOTO_POOL.chicken_biryani, cat: 'main', tags: ['pasta_rice', 'veg']
+      },
+      biryani_rice_daqoos: {
+        en: 'Biryani Rice w/ Daqoos Sauce', fa: 'برنج بریانی با سس دقوس', ar: 'أرز برياني مع صلصة الدقوس',
+        img: PHOTO_POOL.chicken_biryani, cat: 'main', tags: ['pasta_rice', 'veg']
+      },
+      majbous_rice: {
+        en: 'Majbous Rice', fa: 'برنج مجبوس', ar: 'أرز مجبوس',
+        img: PHOTO_POOL.chicken_biryani, cat: 'main', tags: ['pasta_rice', 'veg']
+      },
+      samboussa: {
+        en: 'Samboussa', fa: 'سمبوسه', ar: 'سمبوسك',
+        img: PHOTO_POOL.samboussa, cat: 'main', tags: ['fried', 'veg']
+      },
+      spring_roll: {
+        en: 'Spring Roll', fa: 'اسپرینگ رول', ar: 'سبرينغ رول',
+        img: PHOTO_POOL.samboussa, cat: 'main', tags: ['fried', 'veg']
+      },
+      grilled_vegetable: {
+        en: 'Grilled Vegetable', fa: 'سبزیجات گریل‌شده', ar: 'خضار مشوية',
+        img: PHOTO_POOL.grilled_veg, cat: 'main', tags: ['veg']
+      },
+      steamed_vegetables: {
+        en: 'Steamed Vegetables', fa: 'سبزیجات بخارپز', ar: 'خضار على البخار',
+        img: PHOTO_POOL.grilled_veg, cat: 'main', tags: ['veg']
+      },
+      bbq_chicken_wings: {
+        en: 'BBQ Chicken Wings', fa: 'بال مرغ باربیکیو', ar: 'أجنحة دجاج باربكيو',
+        img: PHOTO_POOL.chicken_wings, cat: 'main', tags: ['chicken']
+      },
+      fry_chicken_wings: {
+        en: 'Fry Chicken Wings', fa: 'بال مرغ سوخاری', ar: 'أجنحة دجاج مقلية مقرمشة',
+        img: PHOTO_POOL.chicken_wings, cat: 'main', tags: ['chicken', 'fried'],
+        desc: { fa: 'بال مرغ طعم‌دار شده در پوششی ترد و طلایی، سرخ‌شده تا کاملاً برشته و آبدار شود.', ar: 'أجنحة دجاج متبلة ومغطاة بطبقة مقرمشة مقلية حتى اللون الذهبي.', en: 'Crispy golden-fried seasoned chicken wings, crunchy outside and juicy inside.' }
+      },
+      fry_chicken_finger: {
+        en: 'Fry Chicken Finger', fa: 'فیله انگشتی مرغ سوخاری', ar: 'أصابع الدجاج المقرمشة',
+        img: PHOTO_POOL.chicken_fingers, cat: 'main', tags: ['chicken', 'fried'],
+        desc: { fa: 'نوارهای فیله مرغ پوشیده‌شده در خمیر و پودر سوخاری طلایی و ترد.', ar: 'شرائح فيليه الدجاج المغلفة بالبقسماط والمقلية بقرمشة شهية.', en: 'Golden crispy breaded chicken tender strips fried to perfection.' }
+      },
+      fish_finger: {
+        en: 'Fish Finger', fa: 'فیش فینگر (انگشت ماهی سوخاری)', ar: 'أصابع السمك المقرمشة',
+        img: PHOTO_POOL.fish_finger, cat: 'main', tags: ['seafood', 'fried'],
+        desc: { fa: 'فیله ماهی سفید برش‌خورده با روکش سوخاری ترد و طلایی.', ar: 'أصابع فيليه السمك المقرمشة والمقلية باللون الذهبي.', en: 'Crispy breaded fish fillet fingers fried until golden brown.' }
+      },
+      beef_with_carrots: {
+        en: 'Beef with Carrots', fa: 'خوراک گوشت با هویج', ar: 'لحم بقري مع الجزر',
+        img: PHOTO_POOL.beef_stew, cat: 'main', tags: ['beef']
+      },
+      beef_with_veg: {
+        en: 'Beef with Veg', fa: 'گوشت با سبزیجات', ar: 'لحم بالخضار',
+        img: PHOTO_POOL.beef_stew, cat: 'main', tags: ['beef']
+      },
+      beef_stew: {
+        en: 'Beef Stew', fa: 'خوراک گوشت (بیف استو)', ar: 'يخنة اللحم البقري',
+        img: PHOTO_POOL.beef_stew, cat: 'main', tags: ['beef']
+      },
+      beef_stew_veg: {
+        en: 'Beef Stew with Veg', fa: 'خوراک گوشت با سبزیجات', ar: 'يخنة اللحم مع الخضار',
+        img: PHOTO_POOL.beef_stew, cat: 'main', tags: ['beef']
+      },
+      hearty_beef: {
+        en: 'Hearty Beef', fa: 'خوراک گوشت ویژه', ar: 'يخنة اللحم الغنية',
+        img: PHOTO_POOL.beef_stew, cat: 'main', tags: ['beef']
+      },
+      lamb_stew: {
+        en: 'Lamb Stew', fa: 'خوراک گوشت بره', ar: 'يخنة لحم الغنم',
+        img: PHOTO_POOL.beef_stew, cat: 'main', tags: ['beef']
+      },
+      beef_stroganoff: {
+        en: 'Beef Stroganoff', fa: 'بیف استروگانف', ar: 'بيف ستروغانوف',
+        img: PHOTO_POOL.beef_stroganoff, cat: 'main', tags: ['beef']
+      },
+      pasta_bechamel: {
+        en: 'Pasta Bechamel', fa: 'پاستا بشامل', ar: 'معكرونة بالبشاميل',
+        img: PHOTO_POOL.lasagna, cat: 'main', tags: ['pasta_rice']
+      },
+      lasagna: {
+        en: 'Lasagna', fa: 'لازانیا', ar: 'لازانيا',
+        img: PHOTO_POOL.lasagna, cat: 'main', tags: ['pasta_rice', 'beef']
+      },
+      chicken_lasagna: {
+        en: 'Chicken Lasagna', fa: 'لازانیا مرغ', ar: 'لازانيا الدجاج',
+        img: PHOTO_POOL.lasagna, cat: 'main', tags: ['pasta_rice', 'chicken'],
+        desc: { fa: 'لایه‌های پاستا همراه با مرغ مزه‌دار، سس بشامل خامه‌ای و پنیر برشته.', ar: 'طبقات اللازانيا بالدجاج المتبل وصلصة البشاميل والجبن الذائب.', en: 'Layered baked lasagna with seasoned chicken, creamy bechamel & golden cheese.' }
+      },
+      roasted_chicken: {
+        en: 'Roasted Chicken', fa: 'مرغ بریان', ar: 'دجاج مشوي بالفرن',
+        img: PHOTO_POOL.roasted_chicken, cat: 'main', tags: ['chicken']
+      },
+      roasted_herbed_chicken: {
+        en: 'Roasted Herbed Chicken', fa: 'مرغ بریان با سبزیجات معطر', ar: 'دجاج مشوي بالأعشاب',
+        img: PHOTO_POOL.roasted_chicken, cat: 'main', tags: ['chicken']
+      },
+      baked_fish_fillet: {
+        en: 'Baked Fish Fillet', fa: 'فیله ماهی تنوری', ar: 'فيليه سمك مشوي بالفرن',
+        img: PHOTO_POOL.baked_fish, cat: 'main', tags: ['seafood']
+      },
+      baked_fish_herbs: {
+        en: 'Baked Fish with Herbs', fa: 'ماهی تنوری با سبزیجات معطر', ar: 'سمك مشوي بالأعشاب',
+        img: PHOTO_POOL.baked_fish, cat: 'main', tags: ['seafood']
+      },
+      fish_tandoori: {
+        en: 'Fish Tandoori', fa: 'ماهی تندوری', ar: 'سمك تندوري',
+        img: PHOTO_POOL.baked_fish, cat: 'main', tags: ['seafood']
+      },
+      saffron_seafood: {
+        en: 'Saffron Seafood', fa: 'خوراک دریایی زعفرانی', ar: 'مأكولات بحرية بالزعفران',
+        img: PHOTO_POOL.prawns, cat: 'main', tags: ['seafood']
+      },
+      prawns_saloona: {
+        en: 'Prawns Saloona', fa: 'سالونه میگو', ar: 'صالونة روبيان',
+        img: PHOTO_POOL.prawns, cat: 'main', tags: ['seafood']
+      },
+      potato_wedges: {
+        en: 'Potato Wedges', fa: 'سیب‌زمینی ودجز', ar: 'بطاطا ويدجز',
+        img: PHOTO_POOL.potato_roasted, cat: 'main', tags: ['veg', 'fried']
+      },
+      ratatouille: {
+        en: 'Ratatouille (with Sauce)', fa: 'راتاتویی (با سس)', ar: 'راتاتوي بالصلصة',
+        img: PHOTO_POOL.veg_stew, cat: 'main', tags: ['veg']
+      },
+      chicken_shawarma: {
+        en: 'Chicken Shawarma', fa: 'شاورما مرغ', ar: 'شاورما دجاج',
+        img: PHOTO_POOL.shawarma, cat: 'main', tags: ['chicken']
+      },
+      chicken_majbous: {
+        en: 'Chicken Majbous', fa: 'مجبوس مرغ', ar: 'مجبوس دجاج',
+        img: PHOTO_POOL.chicken_biryani, cat: 'main', tags: ['chicken', 'pasta_rice']
+      },
+      chicken_biryani: {
+        en: 'Chicken Biryani', fa: 'بریانی مرغ', ar: 'برياني دجاج',
+        img: PHOTO_POOL.chicken_biryani, cat: 'main', tags: ['chicken', 'pasta_rice']
+      },
+      spaghetti_arrabiata: {
+        en: 'Spaghetti Arrabiata', fa: 'اسپاگتی آرابیاتا', ar: 'سباغيتي أرابياتا',
+        img: PHOTO_POOL.spaghetti, cat: 'main', tags: ['pasta_rice', 'veg']
+      },
+      spaghetti_bolognese: {
+        en: 'Spaghetti Bolognese', fa: 'اسپاگتی بولونز', ar: 'سباغيتي بولونيز',
+        img: PHOTO_POOL.spaghetti, cat: 'main', tags: ['pasta_rice', 'beef']
+      },
+      penne_arrabiata: {
+        en: 'Penne Arrabiata', fa: 'پنه آرابیاتا', ar: 'بيني أرابياتا',
+        img: PHOTO_POOL.spaghetti, cat: 'main', tags: ['pasta_rice', 'veg']
+      },
+      fusilli_primavera: {
+        en: 'Fusilli Primavera', fa: 'فوزیلی پریماورا', ar: 'فوسيلي بريمافيرا',
+        img: PHOTO_POOL.pasta_salad, cat: 'main', tags: ['pasta_rice', 'veg']
+      },
+      mac_and_cheese: {
+        en: 'Macaroni & Cheese', fa: 'ماکارونی و پنیر', ar: 'ماك أند تشيز',
+        img: PHOTO_POOL.mac_cheese, cat: 'main', tags: ['pasta_rice', 'veg']
+      },
+      sliced_potato_tagine: {
+        en: 'Sliced Potato Tagine', fa: 'طاجین سیب‌زمینی ورقه‌ای', ar: 'طاجن شرائح البطاطا',
+        img: PHOTO_POOL.veg_stew, cat: 'main', tags: ['veg']
+      },
+      chicken_bbq: {
+        en: 'BBQ Chicken', fa: 'مرغ باربیکیو', ar: 'دجاج باربكيو',
+        img: PHOTO_POOL.grilled_chicken, cat: 'main', tags: ['chicken']
+      },
+      sauteed_cauliflower: {
+        en: 'Sauteed Cauliflower', fa: 'گل‌کلم تفت‌داده', ar: 'قرنبيط سوتيه',
+        img: PHOTO_POOL.cauliflower, cat: 'main', tags: ['veg']
+      },
+      fried_cauliflower: {
+        en: 'Fried Cauliflower', fa: 'گل‌کلم سرخ‌شده', ar: 'قرنبيط مقلي',
+        img: PHOTO_POOL.cauliflower, cat: 'main', tags: ['veg', 'fried']
+      },
+      chicken_burger: {
+        en: 'Chicken Burger', fa: 'برگر مرغ', ar: 'برغر دجاج',
+        img: PHOTO_POOL.chicken_burger, cat: 'main', tags: ['chicken']
+      },
+      stir_fry_noodles: {
+        en: 'Stir Fry Noodles w/ Veg', fa: 'نودل سبزیجات استیرفرای', ar: 'نودلز مقلية بالخضار',
+        img: PHOTO_POOL.noodles, cat: 'main', tags: ['pasta_rice', 'veg']
+      },
+      veggie_noodles: {
+        en: 'Veggie Noodles', fa: 'نودل سبزیجات', ar: 'نودلز بالخضار',
+        img: PHOTO_POOL.noodles, cat: 'main', tags: ['pasta_rice', 'veg']
+      },
+      roasted_potato: {
+        en: 'Roasted Potato', fa: 'سیب‌زمینی تنوری', ar: 'بطاطا مشوية بالفرن',
+        img: PHOTO_POOL.potato_roasted, cat: 'main', tags: ['veg']
+      },
+      baked_potato: {
+        en: 'Baked Potato', fa: 'سیب‌زمینی تنوری', ar: 'بطاطا مخبوزة بالفرن',
+        img: PHOTO_POOL.potato_roasted, cat: 'main', tags: ['veg']
+      },
+      baked_potato_herbs: {
+        en: 'Baked Potato with Herbs', fa: 'سیب‌زمینی تنوری با سبزیجات معطر', ar: 'بطاطا مشوية بالأعشاب',
+        img: PHOTO_POOL.potato_roasted, cat: 'main', tags: ['veg']
+      },
+      potato_cube_paprika: {
+        en: 'Potato Cube Paprika', fa: 'سیب‌زمینی مکعبی پاپریکا', ar: 'مكعبات البطاطا بالبابريكا',
+        img: PHOTO_POOL.potato_roasted, cat: 'main', tags: ['veg']
+      },
+      paprika_potato: {
+        en: 'Paprika Potato', fa: 'سیب‌زمینی پاپریکا', ar: 'بطاطا بالبابريكا',
+        img: PHOTO_POOL.potato_roasted, cat: 'main', tags: ['veg']
+      },
+      potato_gratin: {
+        en: 'Potato Gratin', fa: 'گراتن سیب‌زمینی', ar: 'غراتان البطاطا',
+        img: PHOTO_POOL.lasagna, cat: 'main', tags: ['veg']
+      },
+      mix_grilled_chicken: {
+        en: 'Mix Grilled Chicken', fa: 'میکس مرغ گریل', ar: 'مشكل دجاج مشوي',
+        img: PHOTO_POOL.shish_tawook, cat: 'main', tags: ['chicken']
+      },
+      grilled_chicken: {
+        en: 'Grilled Chicken', fa: 'مرغ گریل', ar: 'دجاج مشوي',
+        img: PHOTO_POOL.grilled_chicken, cat: 'main', tags: ['chicken']
+      },
+      grilled_chicken_breast: {
+        en: 'Grilled Chicken Breast', fa: 'سینه مرغ گریل', ar: 'صدر دجاج مشوي',
+        img: PHOTO_POOL.grilled_chicken, cat: 'main', tags: ['chicken']
+      },
+      shish_tawook: {
+        en: 'Shish Tawook', fa: 'شیش طاووق', ar: 'شيش طاووق',
+        img: PHOTO_POOL.shish_tawook, cat: 'main', tags: ['chicken']
+      },
+      mix_grill: {
+        en: 'Mix Grill', fa: 'میکس گریل (کباب مخلوط)', ar: 'مشاوي مشكلة',
+        img: PHOTO_POOL.shish_tawook, cat: 'main', tags: ['chicken', 'beef']
+      },
+      veg_tagine_sauce: {
+        en: 'Vegetable Tagine (with Sauce)', fa: 'طاجین سبزیجات (با سس)', ar: 'طاجن خضار بالصلصة',
+        img: PHOTO_POOL.veg_stew, cat: 'main', tags: ['veg']
+      },
+      meatballs_tomato: {
+        en: 'Meatballs in Tomato Sauce', fa: 'کوفته قلقلی در سس گوجه', ar: 'كرات اللحم بصلصة الطماطم',
+        img: PHOTO_POOL.meatballs, cat: 'main', tags: ['beef']
+      },
+      beef_meatballs: {
+        en: 'Beef Meatballs', fa: 'کوفته قلقلی گوشت', ar: 'كرات اللحم البقري',
+        img: PHOTO_POOL.meatballs, cat: 'main', tags: ['beef']
+      },
+      dawood_basha: {
+        en: 'Dawood Basha', fa: 'داوود پاشا', ar: 'داوود باشا',
+        img: PHOTO_POOL.meatballs, cat: 'main', tags: ['beef'],
+        desc: { fa: 'کوفته قلقلی گوشت شامی در سس غلیظ گوجه‌فرنگی و رب انار.', ar: 'كرات لحم شامية مطهوة بصلصة الطماطم الغنية والتوابل.', en: 'Levantine spiced meatballs simmered in rich tomato & pomegranate sauce.' }
+      },
+      stir_fry_veg_sauce: {
+        en: 'Stir Fry Veg (with Sauce)', fa: 'سبزیجات استیرفرای (با سس)', ar: 'خضار مقلية بالصلصة',
+        img: PHOTO_POOL.grilled_veg, cat: 'main', tags: ['veg']
+      },
+      hotdog_sandwich: {
+        en: 'Hotdog Sandwiches with Sauce', fa: 'ساندویچ هات‌داگ با سس', ar: 'ساندويتش هوت دوج بالصلصة',
+        img: PHOTO_POOL.hotdog, cat: 'main', tags: ['beef']
+      },
+      chicken_tagine: {
+        en: 'Chicken Tagine', fa: 'طاجین مرغ', ar: 'طاجن الدجاج',
+        img: PHOTO_POOL.chicken_tagine, cat: 'main', tags: ['chicken']
+      },
+      chicken_tagine_sauce: {
+        en: 'Chicken Tagine with Sauce', fa: 'طاجین مرغ با سس', ar: 'طاجن الدجاج بالصلصة',
+        img: PHOTO_POOL.chicken_tagine, cat: 'main', tags: ['chicken']
+      },
+      peas_mushroom_cream: {
+        en: 'Peas & Mushroom in Cream Sauce', fa: 'نخودفرنگی و قارچ در سس خامه', ar: 'بازلاء وفطر بصلصة الكريمة',
+        img: PHOTO_POOL.veg_stew, cat: 'main', tags: ['veg']
+      },
+      chicken_fajita_sandwich: {
+        en: 'Chicken Fajita Sandwich', fa: 'ساندویچ فاهیتای مرغ', ar: 'ساندويتش فاهيتا دجاج',
+        img: PHOTO_POOL.chicken_fajita, cat: 'main', tags: ['chicken']
+      },
+      chicken_fajita_plate: {
+        en: 'Chicken Fajita (not Sandwich)', fa: 'فاهیتای مرغ (خوراک بدون ساندویچ)', ar: 'فاهيتا دجاج (طبق)',
+        img: PHOTO_POOL.chicken_fajita, cat: 'main', tags: ['chicken']
+      },
+      vegetable_pizza: {
+        en: 'Vegetable Pizza', fa: 'پیتزای سبزیجات', ar: 'بيتزا خضار',
+        img: PHOTO_POOL.pizza, cat: 'main', tags: ['veg']
+      },
+      vegetable_saloona: {
+        en: 'Vegetable Saloona', fa: 'سالونه سبزیجات', ar: 'صالونة خضار',
+        img: PHOTO_POOL.veg_stew, cat: 'main', tags: ['veg']
+      },
+      mix_veg_saloona: {
+        en: 'Mix Veg Saloona', fa: 'سالونه میکس سبزیجات', ar: 'صالونة خضار مشكلة',
+        img: PHOTO_POOL.veg_stew, cat: 'main', tags: ['veg']
+      },
+      cauliflower_peas_saloona: {
+        en: 'Cauliflower & Green Peas Saloona', fa: 'سالونه گل‌کلم و نخودفرنگی', ar: 'صالونة القرنبيط والبازلاء',
+        img: PHOTO_POOL.veg_stew, cat: 'main', tags: ['veg']
+      },
+      potato_saloona: {
+        en: 'Potato Saloona', fa: 'سالونه سیب‌زمینی', ar: 'صالونة بطاطا',
+        img: PHOTO_POOL.veg_stew, cat: 'main', tags: ['veg']
+      },
+      potato_saloona_tomato: {
+        en: 'Potato Saloona w/ Tomato Sauce', fa: 'سالونه سیب‌زمینی با سس گوجه', ar: 'صالونة بطاطا بصلصة الطماطم',
+        img: PHOTO_POOL.veg_stew, cat: 'main', tags: ['veg']
+      },
+      white_beans_tomato: {
+        en: 'White Beans in Tomato Sauce', fa: 'لوبیا سفید در سس گوجه', ar: 'فاصوليا بيضاء بصلصة الطماطم',
+        img: PHOTO_POOL.foul, cat: 'main', tags: ['veg']
+      },
+      balila: {
+        en: 'Balila', fa: 'بلیله (خوراک نخود عربی)', ar: 'بليلة',
+        img: PHOTO_POOL.foul, cat: 'main', tags: ['veg']
+      },
+      koshary: {
+        en: 'Koshary w/ Sauce', fa: 'کشری با سس', ar: 'كشري مع الصلصة',
+        img: PHOTO_POOL.spiced_rice, cat: 'main', tags: ['pasta_rice', 'veg'],
+        desc: { fa: 'غذای معروف مصری ترکیبی از برنج، عدس، پاستا، پیاز داغ و سس گوجه مخصوص.', ar: 'طبق مصري شهير من الأرز والعدس والمعكرونة والبصل المقرمش والصلصة.', en: 'Famous Egyptian comfort dish of rice, lentils, pasta, crispy onions & spiced tomato sauce.' }
+      },
+      fried_veg: {
+        en: 'Fried Veg', fa: 'سبزیجات سرخ‌شده', ar: 'خضار مقلية',
+        img: PHOTO_POOL.grilled_veg, cat: 'main', tags: ['veg', 'fried']
+      },
+
+      // ---------- DESSERTS ----------
+      muhallabia: {
+        en: 'Muhallabia', fa: 'محلبی', ar: 'مهلبية',
+        img: PHOTO_POOL.pudding, cat: 'dessert', tags: ['sweet']
+      },
+      fruit_tart: {
+        en: 'Fruit Tart', fa: 'تارت میوه', ar: 'تارت الفواكه',
+        img: PHOTO_POOL.fruit_tart, cat: 'dessert', tags: ['sweet']
+      },
+      cream_caramel: {
+        en: 'Cream Caramel', fa: 'کرم کارامل', ar: 'كريم كراميل',
+        img: PHOTO_POOL.creme_brulee, cat: 'dessert', tags: ['sweet']
+      },
+      fruit_gateaux: {
+        en: 'Fruit Gateaux', fa: 'گاتو میوه', ar: 'جاتوه بالفواكه',
+        img: PHOTO_POOL.fruit_gateaux, cat: 'dessert', tags: ['sweet']
+      },
+      custard: {
+        en: 'Custard', fa: 'کاسترد', ar: 'كاسترد',
+        img: PHOTO_POOL.pudding, cat: 'dessert', tags: ['sweet']
+      },
+      chocolate_mousse_cake: {
+        en: 'Chocolate Mousse Cake', fa: 'کیک موس شکلاتی', ar: 'كيك موس الشوكولاتة',
+        img: PHOTO_POOL.chocolate_cake, cat: 'dessert', tags: ['sweet']
+      },
+      basbousa: {
+        en: 'Basbousa', fa: 'بسبوسه', ar: 'بسبوسة',
+        img: PHOTO_POOL.arabic_sweet, cat: 'dessert', tags: ['sweet']
+      },
+      om_ali: {
+        en: 'Om Ali', fa: 'ام علی', ar: 'أم علي',
+        img: PHOTO_POOL.arabic_sweet, cat: 'dessert', tags: ['sweet'],
+        desc: { fa: 'دسر گرم و مجلسی مصری با خمیر هزارلا، شیر خامه‌ای، آجیل و کشمش.', ar: 'حلوى مصرية ساخنة بالرقائق والحليب الكريمي والمكسرات.', en: 'Warm Egyptian bread pudding baked with creamy milk, puff pastry & roasted nuts.' }
+      },
+      kunafa: {
+        en: 'Kunafa', fa: 'کنافه', ar: 'كنافة',
+        img: PHOTO_POOL.arabic_sweet, cat: 'dessert', tags: ['sweet'],
+        desc: { fa: 'شیرینی عربی ترد و طلایی با رشته‌های کنافه، پنیر کش‌دار و شهد معطر.', ar: 'كنافة ذهبية مقرمشة محشوة بالجبن الساخن والقطر العطري.', en: 'Golden crispy Arabic pastry filled with warm melted cheese & sweet syrup.' }
+      },
+      fruit_pastry: {
+        en: 'Fruit Pastry', fa: 'شیرینی میوه‌ای', ar: 'معجنات بالفواكه',
+        img: PHOTO_POOL.pastry_sweet, cat: 'dessert', tags: ['sweet']
+      },
+      creme_brulee: {
+        en: 'Creme Brulee', fa: 'کرم بروله', ar: 'كريم بروليه',
+        img: PHOTO_POOL.creme_brulee, cat: 'dessert', tags: ['sweet']
+      },
+      rice_pudding: {
+        en: 'Rice Pudding', fa: 'شیربرنج', ar: 'أرز بالحليب',
+        img: PHOTO_POOL.pudding, cat: 'dessert', tags: ['sweet']
+      },
+
+      // ---------- DAILY FIXED ITEMS ----------
+      butter_jam_honey: {
+        en: 'Butter / Jam / Honey', fa: 'کره / مربا / عسل', ar: 'زبدة / مربى / عسل',
+        portion: '50g', img: PHOTO_POOL.butter_jam, cat: 'fixed', tags: ['sweet', 'veg']
+      },
+      cheese_labneh: {
+        en: 'Cheese / Labneh', fa: 'پنیر / لبنه', ar: 'جبنة / لبنة',
+        portion: '150g', img: PHOTO_POOL.cheese_labneh, cat: 'fixed', tags: ['veg']
+      },
+      green_black_olives: {
+        en: 'Green / Black Olives', fa: 'زیتون سبز و سیاه', ar: 'زيتون أخضر وأسود',
+        portion: '150g', img: PHOTO_POOL.olives, cat: 'fixed', tags: ['veg']
+      },
+      sliced_cucumber_tomato: {
+        en: 'Sliced Cucumber / Tomato', fa: 'خیار و گوجه اسلایس‌شده', ar: 'شرائح خيار وطماطم',
+        portion: '', img: PHOTO_POOL.cucumber_tomato, cat: 'fixed', tags: ['veg']
+      },
+      mineral_water: {
+        en: 'Mineral Water', fa: 'آب معدنی', ar: 'مياه معدنية',
+        portion: '500ml', img: PHOTO_POOL.water, cat: 'fixed', tags: ['veg']
+      },
+      fruit_juice: {
+        en: 'Fruit Juice', fa: 'آبمیوه تازه', ar: 'عصير فواكه',
+        portion: '250ml', img: PHOTO_POOL.juice, cat: 'fixed', tags: ['veg', 'sweet']
+      },
+      karak_tea_coffee: {
+        en: 'Karak Tea / Coffee', fa: 'چای کرک / قهوه', ar: 'شاي كرك / قهوة',
+        portion: '250ml', img: PHOTO_POOL.karak_tea, cat: 'fixed', tags: ['veg']
+      },
+      soft_drinks: {
+        en: 'Soft Drinks', fa: 'نوشابه گازدار', ar: 'مشروبات غازية',
+        portion: '350ml', img: PHOTO_POOL.soft_drinks, cat: 'fixed', tags: ['veg']
+      },
+      laban_drink: {
+        en: 'Laban Drink', fa: 'نوشیدنی لبن (دوغ)', ar: 'لبن للشرب',
+        portion: '150g', img: PHOTO_POOL.milk, cat: 'fixed', tags: ['veg']
+      },
+      yogurt: {
+        en: 'Yogurt', fa: 'ماست', ar: 'زبادي',
+        portion: '170g', img: PHOTO_POOL.pudding, cat: 'fixed', tags: ['veg']
+      },
+      milk_ff_lf: {
+        en: 'Milk FF & LF', fa: 'شیر بدون چربی و کم‌چرب', ar: 'حليب خالي وقليل الدسم',
+        portion: '200ml', img: PHOTO_POOL.milk, cat: 'fixed', tags: ['veg']
+      },
+      milk_ff: {
+        en: 'Milk FF', fa: 'شیر بدون چربی', ar: 'حليب خالي الدسم',
+        portion: '', img: PHOTO_POOL.milk, cat: 'fixed', tags: ['veg']
+      },
+      brown_white_arabic_bread: {
+        en: 'Brown / White Arabic Bread', fa: 'نان عربی سفید و قهوه‌ای', ar: 'خبز عربي أبيض وأسمر',
+        portion: '', img: PHOTO_POOL.bread, cat: 'fixed', tags: ['veg']
+      },
+      white_arabic_bread: {
+        en: 'White Arabic Bread', fa: 'نان عربی سفید', ar: 'خبز عربي أبيض',
+        portion: '', img: PHOTO_POOL.bread, cat: 'fixed', tags: ['veg']
+      },
+      brown_arabic_bread: {
+        en: 'Brown Arabic Bread', fa: 'نان عربی قهوه‌ای', ar: 'خبز عربي أسمر',
+        portion: '', img: PHOTO_POOL.bread, cat: 'fixed', tags: ['veg']
+      },
+      toast_bread: {
+        en: 'White / Brown Toast', fa: 'نان تست سفید و قهوه‌ای', ar: 'توست أبيض وأسمر',
+        portion: '', img: PHOTO_POOL.toast, cat: 'fixed', tags: ['veg']
+      },
+      baguette_bread: {
+        en: 'Baguette Bread', fa: 'نان باگت', ar: 'خبز باغيت فرنسي',
+        portion: '', img: PHOTO_POOL.baguette, cat: 'fixed', tags: ['veg']
+      },
+      cereals: {
+        en: 'Corn Flakes / Choc. / Oats', fa: 'کورن‌فلکس ساده، شکلاتی و جو دوسر', ar: 'كورن فليكس / شوكولاتة / شوفان',
+        portion: '', img: PHOTO_POOL.cereal, cat: 'fixed', tags: ['veg']
+      },
+      fresh_fruit_basket: {
+        en: 'Fresh Fruit Basket', fa: 'سبد میوه تازه', ar: 'سلة فواكه طازجة',
+        portion: '', img: PHOTO_POOL.fruit_basket, cat: 'fixed', tags: ['veg', 'sweet']
+      },
+      croissant_muffin: {
+        en: 'Croissant / Muffin', fa: 'کروسان / مافین', ar: 'كرواسون / مافن',
+        portion: '', img: PHOTO_POOL.croissant, cat: 'fixed', tags: ['sweet', 'veg']
+      },
+    };
+
+    /* =========================================================================
+       3. EXACT 2-WEEK ROTATING SCHEDULE (CYCLE A & CYCLE B — DAYS 0..6)
+       ========================================================================= */
+    const SCHEDULE = {
+      A: [
+        // Day 0: Sunday
+        {
+          breakfast: ['b_eggs_fried', 'chicken_sausages', 'balalit_eggs'],
+          lunch: {
+            soup: ['lentil_soup'],
+            appetizer: ['lentil_rice_salad', 'muhammara'],
+            salad: ['corn_beans_salad', 'rocket_parmesan_salad'],
+            main: ['chicken_curry', 'senia_beef_kofta', 'white_rice', 'samboussa', 'grilled_vegetable'],
+            dessert: ['muhallabia']
+          },
+          dinner: {
+            soup: ['harira_soup'],
+            appetizer: ['hummus_tahina', 'arabic_pickles'],
+            salad: ['fattoush_salad', 'black_olives_salad'],
+            main: ['bbq_chicken_wings', 'beef_with_carrots', 'yellow_rice', 'pasta_bechamel', 'steamed_vegetables'],
+            dessert: ['fruit_tart']
+          }
+        },
+        // Day 1: Monday
+        {
+          breakfast: ['b_eggs_shakshuka', 'chicken_liver', 'mashed_potato'],
+          lunch: {
+            soup: ['chicken_corn_soup'],
+            appetizer: ['babaganouj', 'smoked_turkey_roll'],
+            salad: ['coleslaw_salad', 'quinoa_tabouleh'],
+            main: ['roasted_chicken', 'baked_fish_fillet', 'vegetable_biryani', 'potato_wedges', 'ratatouille'],
+            dessert: ['cream_caramel']
+          },
+          dinner: {
+            soup: ['lentil_soup'],
+            appetizer: ['eggplant_moutabal', 'mix_olives'],
+            salad: ['mushroom_salad', 'garden_salad'],
+            main: ['chicken_shawarma', 'chicken_majbous', 'majbous_rice', 'spaghetti_arrabiata', 'sliced_potato_tagine'],
+            dessert: ['fruit_gateaux']
+          }
+        },
+        // Day 2: Tuesday
+        {
+          breakfast: ['b_eggs_scrambled', 'falafel_sandwich', 'pancake'],
+          lunch: {
+            soup: ['mushroom_soup'],
+            appetizer: ['roast_beef_carpaccio', 'muhammara'],
+            salad: ['lentil_salad', 'fattoush_salad'],
+            main: ['chicken_bbq', 'saffron_seafood', 'fried_rice', 'samboussa', 'sauteed_cauliflower'],
+            dessert: ['custard']
+          },
+          dinner: {
+            soup: ['harira_soup'],
+            appetizer: ['hummus_pesto', 'raita_cucumber'],
+            salad: ['russian_salad', 'exotic_salad'],
+            main: ['chicken_butter', 'chicken_burger', 'stir_fry_noodles', 'white_rice', 'roasted_potato'],
+            dessert: ['chocolate_mousse_cake']
+          }
+        },
+        // Day 3: Wednesday
+        {
+          breakfast: ['b_eggs_cheese_omelet', 'chicken_sausages', 'sauteed_potato'],
+          lunch: {
+            soup: ['lentil_soup'],
+            appetizer: ['tuna_nicoise', 'moutabal'],
+            salad: ['chickpeas_salad', 'caprese_salad'],
+            main: ['mix_grilled_chicken', 'beef_with_veg', 'white_rice', 'potato_cube_paprika', 'veg_tagine_sauce'],
+            dessert: ['basbousa']
+          },
+          dinner: {
+            soup: ['chicken_vermicelli_soup'],
+            appetizer: ['muhammara', 'arabic_pickles'],
+            salad: ['moroccan_salad', 'caprese_salad'],
+            main: ['chicken_curry', 'fish_finger', 'mac_and_cheese', 'steamed_rice', 'spring_roll'],
+            dessert: ['om_ali']
+          }
+        },
+        // Day 4: Thursday
+        {
+          breakfast: ['b_eggs_shakshuka', 'foul_tomato', 'sauteed_veg'],
+          lunch: {
+            soup: ['harira_soup'],
+            appetizer: ['tabbouleh', 'muhammara'],
+            salad: ['asian_slaw', 'garden_salad'],
+            main: ['grilled_chicken_breast', 'meatballs_tomato', 'oriental_rice', 'baked_potato_herbs', 'stir_fry_veg_sauce'],
+            dessert: ['kunafa']
+          },
+          dinner: {
+            soup: ['mushroom_soup'],
+            appetizer: ['babaganouj', 'marrow_moutabal'],
+            salad: ['greek_salad', 'waldorf_salad'],
+            main: ['hotdog_sandwich', 'chicken_tagine_sauce', 'yellow_rice', 'sauteed_veg', 'pasta_bechamel'],
+            dessert: ['fruit_pastry']
+          }
+        },
+        // Day 5: Friday
+        {
+          breakfast: ['b_eggs_classic_omelet', 'assorted_fatayer', 'pancake'],
+          lunch: {
+            soup: ['potato_soup'],
+            appetizer: ['chicken_terrine', 'tzatziki'],
+            salad: ['tomato_cucumber_salad', 'bulgur_salad'],
+            main: ['roasted_herbed_chicken', 'baked_fish_fillet', 'vegetable_rice', 'samboussa', 'peas_mushroom_cream'],
+            dessert: ['creme_brulee']
+          },
+          dinner: {
+            soup: ['lentil_soup'],
+            appetizer: ['eggplant_moutabal', 'muhammara'],
+            salad: ['oriental_salad', 'mix_green_salad'],
+            main: ['chicken_fajita_sandwich', 'mix_grill', 'oriental_rice', 'vegetable_pizza', 'vegetable_saloona'],
+            dessert: ['fruit_gateaux']
+          }
+        },
+        // Day 6: Saturday
+        {
+          breakfast: ['b_eggs_scrambled', 'chicken_wrap', 'oatmeal_milk'],
+          lunch: {
+            soup: ['vermicelli_soup'],
+            appetizer: ['marinated_sliced_olives', 'roasted_pepper_dip'],
+            salad: ['red_cabbage_slaw', 'mix_green_salad'],
+            main: ['shish_tawook', 'beef_stroganoff', 'white_rice', 'mashed_potato', 'sauteed_veg'],
+            dessert: ['rice_pudding']
+          },
+          dinner: {
+            soup: ['chicken_corn_soup'],
+            appetizer: ['lentil_rice_salad', 'rahab_moutabal'],
+            salad: ['green_salad', 'sweet_corn_salad'],
+            main: ['beef_meatballs', 'chicken_biryani', 'stir_fry_noodles', 'biryani_rice', 'roasted_potato'],
+            dessert: ['fruit_pastry']
+          }
+        }
+      ],
+      B: [
+        // Day 0: Sunday
+        {
+          breakfast: ['b_eggs_fried_cheese', 'foul_medames', 'veggie_quesadilla'],
+          lunch: {
+            soup: ['lentil_soup'],
+            appetizer: ['babaganouj', 'muhammara'],
+            salad: ['corn_beans_salad', 'cabbage_apple_slaw'],
+            main: ['roasted_herbed_chicken', 'prawns_saloona', 'white_rice', 'veggie_noodles', 'sauteed_veg'],
+            dessert: ['muhallabia']
+          },
+          dinner: {
+            soup: ['harira_soup'],
+            appetizer: ['babaganouj', 'muhammara'],
+            salad: ['greek_salad', 'pasta_salad'],
+            main: ['chicken_fajita_plate', 'senia_beef_kofta', 'vermicelli_rice', 'baked_potato', 'cauliflower_peas_saloona'],
+            dessert: ['fruit_tart']
+          }
+        },
+        // Day 1: Monday
+        {
+          breakfast: ['b_eggs_classic_omelet', 'chicken_sausage_carrots', 'potato_rosti'],
+          lunch: {
+            soup: ['chicken_corn_soup'],
+            appetizer: ['smoked_chicken_sliced', 'marinated_artichokes'],
+            salad: ['couscous_salad', 'red_cabbage_slaw'],
+            main: ['shish_tawook', 'meatballs_tomato', 'biryani_rice', 'penne_arrabiata', 'samboussa'],
+            dessert: ['cream_caramel']
+          },
+          dinner: {
+            soup: ['lentil_soup'],
+            appetizer: ['hummus_pesto', 'rahab_moutabal'],
+            salad: ['garden_salad', 'russian_salad'],
+            main: ['chicken_curry', 'lasagna', 'white_rice', 'veg_tagine_sauce', 'potato_cube_paprika'],
+            dessert: ['fruit_gateaux']
+          }
+        },
+        // Day 2: Tuesday
+        {
+          breakfast: ['b_eggs_shakshuka', 'pancake', 'oatmeal_milk'],
+          lunch: {
+            soup: ['mushroom_soup'],
+            appetizer: ['beetroot_moutabal', 'hummus'],
+            salad: ['chickpeas_salad', 'carrot_raisins_salad'],
+            main: ['chicken_bbq', 'beef_stew', 'white_rice', 'mac_and_cheese', 'fried_cauliflower'],
+            dessert: ['custard']
+          },
+          dinner: {
+            soup: ['harira_soup'],
+            appetizer: ['muhammara', 'marrow_moutabal'],
+            salad: ['italian_salad', 'mix_green_salad'],
+            main: ['chicken_biryani', 'balila', 'biryani_rice_daqoos', 'potato_gratin', 'white_beans_tomato'],
+            dessert: ['chocolate_mousse_cake']
+          }
+        },
+        // Day 3: Wednesday
+        {
+          breakfast: ['b_eggs_sunny', 'falafel_wrap', 'foul_medames'],
+          lunch: {
+            soup: ['lentil_soup'],
+            appetizer: ['chicken_terrine', 'pickled_vegetables'],
+            salad: ['potato_salad', 'lentil_tomato_salad'],
+            main: ['grilled_chicken_breast', 'fish_tandoori', 'fried_rice', 'fusilli_primavera', 'samboussa'],
+            dessert: ['basbousa']
+          },
+          dinner: {
+            soup: ['chicken_vermicelli_soup'],
+            appetizer: ['eggplant_moutabal', 'hummus_tahina'],
+            salad: ['poke_salad', 'rocca_salad'],
+            main: ['fry_chicken_finger', 'dawood_basha', 'vermicelli_rice', 'mac_and_cheese', 'vegetable_saloona'],
+            dessert: ['om_ali']
+          }
+        },
+        // Day 4: Thursday
+        {
+          breakfast: ['b_eggs_mushroom_omelet', 'veggie_quesadilla', 'hot_dog_rolls'],
+          lunch: {
+            soup: ['harira_soup'],
+            appetizer: ['muhammara', 'babaganouj'],
+            salad: ['coleslaw_salad', 'tomato_cucumber_salad'],
+            main: ['roasted_chicken', 'lamb_stew', 'white_rice', 'koshary', 'paprika_potato'],
+            dessert: ['kunafa']
+          },
+          dinner: {
+            soup: ['mushroom_soup'],
+            appetizer: ['babaganouj', 'raita_cucumber'],
+            salad: ['pasta_salad', 'moroccan_salad'],
+            main: ['chicken_shawarma', 'beef_stew_veg', 'vegetable_rice', 'potato_saloona', 'samboussa'],
+            dessert: ['fruit_pastry']
+          }
+        },
+        // Day 5: Friday
+        {
+          breakfast: ['b_eggs_greek_omelet', 'chicken_liver', 'pancake'],
+          lunch: {
+            soup: ['potato_soup'],
+            appetizer: ['tuna_nicoise', 'labneh_zaatar'],
+            salad: ['waldorf_salad', 'rocca_salad'],
+            main: ['chicken_tagine', 'meatballs_tomato', 'saffron_rice', 'veggie_noodles', 'mashed_potato'],
+            dessert: ['creme_brulee']
+          },
+          dinner: {
+            soup: ['lentil_soup'],
+            appetizer: ['hummus_tahina', 'chickpeas_app'],
+            salad: ['mix_veg_salad', 'caprese_salad'],
+            main: ['chicken_butter', 'fry_chicken_wings', 'white_rice', 'baked_potato', 'cauliflower_peas_saloona'],
+            dessert: ['fruit_gateaux']
+          }
+        },
+        // Day 6: Saturday
+        {
+          breakfast: ['b_eggs_shakshuka', 'chicken_sausage_carrots', 'balalit_eggs'],
+          lunch: {
+            soup: ['vermicelli_soup'],
+            appetizer: ['arabic_pickles', 'moutabal'],
+            salad: ['caprese_salad', 'red_beans_salad'],
+            main: ['grilled_chicken', 'baked_fish_herbs', 'saffron_rice', 'spaghetti_bolognese', 'mix_veg_saloona'],
+            dessert: ['rice_pudding']
+          },
+          dinner: {
+            soup: ['chicken_corn_soup'],
+            appetizer: ['muhammara', 'babaganouj'],
+            salad: ['raita_salad', 'garden_salad'],
+            main: ['hearty_beef', 'chicken_lasagna', 'vermicelli_rice', 'potato_saloona_tomato', 'fried_veg'],
+            dessert: ['fruit_pastry']
+          }
+        }
+      ]
+    };
+
+    function getFixedBreakfast(cycle) {
+      return [
+        'butter_jam_honey', 'cheese_labneh', 'green_black_olives', 'sliced_cucumber_tomato',
+        'mineral_water', 'fruit_juice', 'karak_tea_coffee',
+        'laban_drink', 'yogurt', cycle === 'A' ? 'milk_ff_lf' : 'milk_ff',
+        'brown_white_arabic_bread', 'toast_bread', 'baguette_bread',
+        'cereals', 'fresh_fruit_basket', 'croissant_muffin'
+      ];
+    }
+
+    const FIXED_LUNCH_DINNER = [
+      'mineral_water', 'fruit_juice', 'soft_drinks', 'karak_tea_coffee',
+      'laban_drink', 'yogurt',
+      'white_arabic_bread', 'brown_arabic_bread', 'toast_bread', 'baguette_bread',
+      'fresh_fruit_basket'
+    ];
+
+    /* =========================================================================
+       4. TRILINGUAL UI TRANSLATIONS
+       ========================================================================= */
+    const I18N = {
+      fa: {
+        subtitle: 'پورتال هوشمند منوی غذایی ماهانه',
+        navDaily: 'منوی روز',
+        navWeekly: 'جدول هفته',
+        navSearch: 'جستجوی غذا',
+        navFavs: 'علاقه‌مندی‌ها',
+        today: 'امروز',
+        tomorrow: 'فردا',
+        liveServing: 'وعده فعال اکنون',
+        viewingDate: 'در حال مشاهده برنامه',
+        cycleA: 'چرخه A (هفته‌های ۱ و ۳)',
+        cycleB: 'چرخه B (هفته‌های ۲ و ۴)',
+        cycleAShort: 'چرخه A',
+        cycleBShort: 'چرخه B',
+        days: ['یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه', 'شنبه'],
+        daysShort: ['یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه', 'شنبه'],
+        meals: {
+          all: 'همه وعده‌ها',
+          breakfast: 'صبحانه',
+          lunch: 'ناهار',
+          dinner: 'شام',
+          fixed: 'اقلام ثابت روزانه'
+        },
+        mealTimes: {
+          breakfast: '۰۴:۰۰ تا ۱۱:۰۰',
+          lunch: '۱۱:۰۰ تا ۱۷:۰۰',
+          dinner: '۱۷:۰۰ تا ۰۴:۰۰'
+        },
+        greetings: {
+          breakfast: 'صبح بخیر! منوی صبحانه آماده است',
+          lunch: 'ظهر بخیر! ناهار امروز چی داریم؟',
+          dinner: 'عصر و شب بخیر! شام امشب آماده است'
+        },
+        sections: {
+          breakfast_hot: 'غذاهای گرم صبحانه',
+          main: 'غذاهای اصلی',
+          soup: 'سوپ روز',
+          appetizer: 'پیش‌غذاهای سرد',
+          salad: 'سالادهای تازه',
+          dessert: 'دسر روز',
+          fixed_breakfast: 'اقلام ثابت روزانه صبحانه',
+          fixed_main: 'اقلام ثابت روزانه ناهار و شام'
+        },
+        toggleFixedShow: 'مشاهده اقلام ثابت همراه این وعده',
+        toggleFixedHide: 'بستن اقلام ثابت',
+        itemsCount: 'قلم غذا',
+        searchPlaceholder: 'نام غذا را به فارسی، عربی یا انگلیسی بنویسید (مثلاً: سوخاری، لازانیا، شاورما، بریانی)...',
+        searchTitle: 'یابنده هوشمند غذا در کل ماه',
+        searchSubtitle: 'هر غذایی را جستجو کنید تا دقیقاً ببینید در کدام چرخه، روز و وعده سرو می‌شود.',
+        noResults: 'غذایی با این مشخصات پیدا نشد. کلمه دیگری را امتحان کنید.',
+        filters: {
+          all: 'همه غذاها',
+          fried: 'سوخاری و ترد',
+          chicken: 'مرغ',
+          beef: 'گوشت قرمز',
+          seafood: 'دریایی',
+          pasta_rice: 'پاستا و برنج',
+          veg: 'گیاهی',
+          sweet: 'دسر و شیرینی'
+        },
+        weeklyTitle: 'نمای کامل هفتگی',
+        weeklySubtitle: 'مقایسه تمام غذاهای اصلی، سوپ‌ها و دسرهای هفته در یک نگاه — روی هر روز کلیک کنید.',
+        favTitle: 'غذاهای مورد علاقه شما',
+        favSubtitle: 'غذاهای ذخیره‌شده همراه با تاریخ دقیق نوبت سرو بعدی آن‌ها',
+        favEmpty: 'هنوز غذایی را به علاقه‌مندی‌ها اضافه نکرده‌اید.',
+        favEmptyHint: 'روی آیکون قلب بالای کارت هر غذا کلیک کنید تا همیشه زمان سرو آن را بدانید.',
+        addedFav: 'به علاقه‌مندی‌ها اضافه شد',
+        removedFav: 'از علاقه‌مندی‌ها حذف شد',
+        modalServedOn: 'زمان‌های سرو این غذا در منوی ماهانه',
+        modalFixedDaily: 'این قلم هر روز در تمام هفته‌ها سرو می‌شود.',
+        modalNextServed: 'نوبت سرو بعدی',
+        nextToday: 'امروز',
+        nextTomorrow: 'فردا',
+        nextInDays: (n) => `${n} روز دیگر`,
+        jumpToDay: 'مشاهده این روز',
+        close: 'بستن',
+        portion: 'سهم استاندارد',
+        defaultDesc: {
+          main: 'غذای اصلی تازه و گرم، طبخ‌شده با مواد اولیه باکیفیت توسط آشپزهای Newrest.',
+          soup: 'سوپ گرم و مقوی روز، تهیه شده از مواد تازه و ادویه‌های معطر.',
+          appetizer: 'پیش‌غذای سرد و خوش‌طعم برای شروع دلپذیر وعده غذایی.',
+          salad: 'سالاد تازه و ترد روزانه تهیه شده از سبزیجات دست‌چین‌شده.',
+          dessert: 'دسر خوشمزه و تازه برای پایانی شیرین در کنار وعده شما.',
+          breakfast_hot: 'غذای گرم و مقوی صبحانه برای شروعی پرانرژی.',
+          fixed: 'از اقلام ثابت و همیشگی بوفه روزانه Newrest / Cheffie\'s.'
+        },
+        footer: 'پورتال هوشمند منوی غذایی Newrest / Cheffie\'s — طراحی‌شده برای دسترسی سریع در موبایل، تبلت و دسکتاپ'
+      },
+      ar: {
+        subtitle: 'بوابة قائمة الطعام الشهرية الذكية',
+        navDaily: 'قائمة اليوم',
+        navWeekly: 'جدول الأسبوع',
+        navSearch: 'البحث عن طبق',
+        navFavs: 'المفضلة',
+        today: 'اليوم',
+        tomorrow: 'غداً',
+        liveServing: 'الوجبة الحالية الآن',
+        viewingDate: 'عرض قائمة تاريخ',
+        cycleA: 'الدورة A (الأسبوع ١ و ٣)',
+        cycleB: 'الدورة B (الأسبوع ٢ و ٤)',
+        cycleAShort: 'الدورة A',
+        cycleBShort: 'الدورة B',
+        days: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'],
+        daysShort: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'],
+        meals: {
+          all: 'جميع الوجبات',
+          breakfast: 'الإفطار',
+          lunch: 'الغداء',
+          dinner: 'العشاء',
+          fixed: 'الأصناف الثابتة يومياً'
+        },
+        mealTimes: {
+          breakfast: '٠٤:٠٠ - ١١:٠٠',
+          lunch: '١١:٠٠ - ١٧:٠٠',
+          dinner: '١٧:٠٠ - ٠٤:٠٠'
+        },
+        greetings: {
+          breakfast: 'صباح الخير! قائمة الإفطار جاهزة',
+          lunch: 'طاب يومكم! ماذا لدينا على الغداء اليوم؟',
+          dinner: 'مساء الخير! قائمة العشاء الليلة جاهزة'
+        },
+        sections: {
+          breakfast_hot: 'أطباق الإفطار الساخنة',
+          main: 'الأطباق الرئيسية',
+          soup: 'شوربة اليوم',
+          appetizer: 'المقبلات الباردة',
+          salad: 'السلطات الطازجة',
+          dessert: 'الحلويات',
+          fixed_breakfast: 'الأصناف الثابتة يومياً مع الإفطار',
+          fixed_main: 'الأصناف الثابتة يومياً مع الغداء والعشاء'
+        },
+        toggleFixedShow: 'عرض الأصناف الثابتة مع هذه الوجبة',
+        toggleFixedHide: 'إخفاء الأصناف الثابتة',
+        itemsCount: 'أصناف',
+        searchPlaceholder: 'ابحث عن أي طبق بالعربية أو الفارسية أو الإنجليزية (مثال: مقرمشة، لازانيا، شاورما، برياني)...',
+        searchTitle: 'البحث الذكي في قائمة الشهر',
+        searchSubtitle: 'ابحث عن أي وجبة لمعرفة الدورة واليوم والوقت الدقيق لتقديمها.',
+        noResults: 'لم يتم العثور على أطباق مطابقة. جرّب كلمة أخرى.',
+        filters: {
+          all: 'الكل',
+          fried: 'مقلي ومقرمش',
+          chicken: 'دجاج',
+          beef: 'لحوم',
+          seafood: 'مأكولات بحرية',
+          pasta_rice: 'باستا وأرز',
+          veg: 'نباتي',
+          sweet: 'حلويات'
+        },
+        weeklyTitle: 'نظرة شاملة على الأسبوع',
+        weeklySubtitle: 'قارن جميع الوجبات الرئيسية والشوربات والحلويات طوال الأسبوع — اضغط على أي يوم للتفاصيل.',
+        favTitle: 'أطباقك المفضلة',
+        favSubtitle: 'الأطباق المحفوظة مع أقرب موعد قادم لتقديم كل طبق',
+        favEmpty: 'لم تقم بإضافة أي أطباق إلى المفضلة بعد.',
+        favEmptyHint: 'اضغط على أيقونة القلب في أي طبق لتتابع موعد تقديمه القادم بسهولة.',
+        addedFav: 'تمت الإضافة إلى المفضلة',
+        removedFav: 'تمت الإزالة من المفضلة',
+        modalServedOn: 'مواعيد تقديم هذا الطبق في القائمة الشهرية',
+        modalFixedDaily: 'يُقدّم هذا الصنف يومياً في جميع الأسابيع.',
+        modalNextServed: 'موعد التقديم القادم',
+        nextToday: 'اليوم',
+        nextTomorrow: 'غداً',
+        nextInDays: (n) => `بعد ${n} أيام`,
+        jumpToDay: 'عرض هذا اليوم',
+        close: 'إغلاق',
+        portion: 'الحصة القياسية',
+        defaultDesc: {
+          main: 'طبق رئيسي طازج وساخن محضّر بعناية من أجود المكونات لدى Newrest.',
+          soup: 'شوربة يومية دافئة وغنية بنكهات وتوابل طبيعية.',
+          appetizer: 'مقبلات باردة شهية لبداية مميزة لوجبتك.',
+          salad: 'سلطة طازجة مقرمشة محضرة يومياً من خضار مختارة.',
+          dessert: 'حلوى لذيذة وطازجة لختام مثالي لوجبتك.',
+          breakfast_hot: 'طبق إفطار ساخن ومغذٍ لبداية يوم مليء بالنشاط.',
+          fixed: 'من الأصناف الثابتة المتوفرة يومياً في بوفيه Newrest / Cheffie\'s.'
+        },
+        footer: 'بوابة قائمة الطعام الشهرية الذكية Newrest / Cheffie\'s — متوافقة مع الجوال والتابلت والكمبيوتر'
+      },
+      en: {
+        subtitle: 'Interactive Monthly Catering Portal',
+        navDaily: 'Daily Menu',
+        navWeekly: 'Weekly Plan',
+        navSearch: 'Dish Finder',
+        navFavs: 'Favorites',
+        today: 'Today',
+        tomorrow: 'Tomorrow',
+        liveServing: 'Active Meal Now',
+        viewingDate: 'Viewing Menu For',
+        cycleA: 'Cycle A (Weeks 1 & 3)',
+        cycleB: 'Cycle B (Weeks 2 & 4)',
+        cycleAShort: 'Cycle A',
+        cycleBShort: 'Cycle B',
+        days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+        daysShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+        meals: {
+          all: 'All Meals',
+          breakfast: 'Breakfast',
+          lunch: 'Lunch',
+          dinner: 'Dinner',
+          fixed: 'Daily Fixed'
+        },
+        mealTimes: {
+          breakfast: '04:00 – 11:00',
+          lunch: '11:00 – 17:00',
+          dinner: '17:00 – 04:00'
+        },
+        greetings: {
+          breakfast: 'Good Morning! Breakfast is Ready',
+          lunch: 'Good Afternoon! Explore Today\'s Lunch',
+          dinner: 'Good Evening! Tonight\'s Dinner Menu'
+        },
+        sections: {
+          breakfast_hot: 'Hot Breakfast Items',
+          main: 'Main Courses',
+          soup: 'Soup of the Day',
+          appetizer: 'Cold Appetizers',
+          salad: 'Fresh Salads',
+          dessert: 'Dessert of the Day',
+          fixed_breakfast: 'Daily Fixed Breakfast Items',
+          fixed_main: 'Daily Fixed Lunch & Dinner Items'
+        },
+        toggleFixedShow: 'Show Daily Fixed Items Included',
+        toggleFixedHide: 'Hide Fixed Items',
+        itemsCount: 'items',
+        searchPlaceholder: 'Search any dish in English, Persian, or Arabic (e.g., Fried, Lasagna, Shawarma, Biryani)...',
+        searchTitle: 'Smart Monthly Dish Finder',
+        searchSubtitle: 'Find any dish instantly to see exact Cycles, Days, and Meals when it is served.',
+        noResults: 'No dishes matched your search. Try another keyword or filter.',
+        filters: {
+          all: 'All Dishes',
+          fried: 'Fried & Crispy',
+          chicken: 'Chicken',
+          beef: 'Beef & Lamb',
+          seafood: 'Seafood',
+          pasta_rice: 'Pasta & Rice',
+          veg: 'Vegetarian',
+          sweet: 'Desserts'
+        },
+        weeklyTitle: '7-Day Weekly Matrix',
+        weeklySubtitle: 'Compare main courses, soups & desserts across the week — tap any day to open full details.',
+        favTitle: 'Your Favorite Dishes',
+        favSubtitle: 'Saved dishes with the exact next serving date calculated automatically',
+        favEmpty: 'You haven\'t saved any favorite dishes yet.',
+        favEmptyHint: 'Tap the heart icon on any dish card to track when it is served next.',
+        addedFav: 'Added to Favorites',
+        removedFav: 'Removed from Favorites',
+        modalServedOn: 'Scheduled Servings Across Monthly Menu',
+        modalFixedDaily: 'Served every single day across both cycles.',
+        modalNextServed: 'Next Served',
+        nextToday: 'Today',
+        nextTomorrow: 'Tomorrow',
+        nextInDays: (n) => `In ${n} days`,
+        jumpToDay: 'View This Day',
+        close: 'Close',
+        portion: 'Standard Portion',
+        defaultDesc: {
+          main: 'Freshly prepared hot main course crafted by Newrest culinary chefs.',
+          soup: 'Warm, comforting daily soup simmered with aromatic herbs & spices.',
+          appetizer: 'Flavorful cold mezze and appetizer to open your meal.',
+          salad: 'Crisp, freshly tossed daily salad made with hand-picked produce.',
+          dessert: 'Delightful freshly prepared dessert for a sweet finish.',
+          breakfast_hot: 'Hearty hot breakfast item to energize your morning.',
+          fixed: 'Available daily as part of the Newrest / Cheffie\'s catering buffet.'
+        },
+        footer: 'Newrest / Cheffie\'s Monthly Catering Portal — Optimized for Mobile, Tablet & Desktop'
+      }
+    };
+
+    /* =========================================================================
+       5. STATE & SMART DATE / CYCLE ENGINE
+       ========================================================================= */
+    function getAutoMealByHour(hour) {
+      if (hour >= 4 && hour < 11) return 'breakfast';
+      if (hour >= 11 && hour < 17) return 'lunch';
+      return 'dinner';
+    }
+
+    function getCycleForDate(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = dateObj.getMonth();
+      const d = dateObj.getDate();
+      const diffDays = Math.floor((Date.UTC(y, m, d) - Date.UTC(2026, 9, 4)) / 86400000);
+      const weekNum = Math.floor(diffDays / 7);
+      return (((weekNum % 2) + 2) % 2 === 0) ? 'A' : 'B';
+    }
+
+    function toISODateLocal(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function isSameLocalDay(d1, d2) {
+      return d1.getFullYear() === d2.getFullYear() &&
+             d1.getMonth() === d2.getMonth() &&
+             d1.getDate() === d2.getDate();
+    }
+
+    function getStartOfWeekSunday(dateObj) {
+      const d = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+      d.setDate(d.getDate() - d.getDay());
+      return d;
+    }
+
+    const now = new Date();
+    const state = {
+      lang: localStorage.getItem('newrest_lang') || 'fa',
+      theme: localStorage.getItem('newrest_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'),
+      selectedDate: new Date(now.getFullYear(), now.getMonth(), now.getDate()),
+      activeView: 'daily', // daily | weekly | search | favorites
+      activeMeal: getAutoMealByHour(now.getHours()), // breakfast | lunch | dinner | all | fixed
+      showFixedDrawer: false,
+      searchQuery: '',
+      searchFilter: 'all',
+      favorites: JSON.parse(localStorage.getItem('newrest_favs') || '[]'),
+      modalDishKey: null
+    };
+
+    /* =========================================================================
+       6. HELPER UTILITIES (NORMALIZATION, OCCURRENCES, NEXT SERVED, FALLBACKS)
+       ========================================================================= */
+    function normalizeText(str) {
+      return (str || '')
+        .toLowerCase()
+        .replace(/ي/g, 'ی')
+        .replace(/ك/g, 'ک')
+        .replace(/ة/g, 'ه')
+        .replace(/أ|إ|آ/g, 'ا')
+        .replace(/[\u064B-\u065F]/g, '')
+        .trim();
+    }
+
+    // Build reverse index of every dish occurrence in SCHEDULE
+    const DISH_OCCURRENCES = {};
+    ['A', 'B'].forEach(cycle => {
+      SCHEDULE[cycle].forEach((dayData, dayIdx) => {
+        const record = (key, meal, section) => {
+          if (!DISH_OCCURRENCES[key]) DISH_OCCURRENCES[key] = [];
+          DISH_OCCURRENCES[key].push({ cycle, dayIdx, meal, section });
+        };
+        dayData.breakfast.forEach(k => record(k, 'breakfast', 'breakfast_hot'));
+        ['lunch', 'dinner'].forEach(meal => {
+          ['soup', 'appetizer', 'salad', 'main', 'dessert'].forEach(sec => {
+            dayData[meal][sec].forEach(k => record(k, meal, sec));
+          });
+        });
+      });
+    });
+
+    function getNextServingInfo(dishKey) {
+      const occs = DISH_OCCURRENCES[dishKey];
+      if (!occs || occs.length === 0) return null;
+      const todayBase = new Date();
+      todayBase.setHours(0, 0, 0, 0);
+      let best = null;
+      for (let offset = 0; offset < 14; offset++) {
+        const candidate = new Date(todayBase);
+        candidate.setDate(todayBase.getDate() + offset);
+        const cyc = getCycleForDate(candidate);
+        const dIdx = candidate.getDay();
+        const match = occs.find(o => o.cycle === cyc && o.dayIdx === dIdx);
+        if (match) {
+          best = { offset, date: candidate, ...match };
+          break;
+        }
+      }
+      return best;
+    }
+
+    function formatDisplayDate(dateObj, lang) {
+      try {
+        const locale = lang === 'fa' ? 'fa-IR-u-ca-gregory' : (lang === 'ar' ? 'ar-QA' : 'en-US');
+        return new Intl.DateTimeFormat(locale, {
+          weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+        }).format(dateObj);
+      } catch (e) {
+        return dateObj.toDateString();
+      }
+    }
+
+    function formatShortDayNum(dateObj, lang) {
+      try {
+        const locale = lang === 'fa' ? 'fa-IR-u-ca-gregory' : (lang === 'ar' ? 'ar-QA' : 'en-US');
+        return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short' }).format(dateObj);
+      } catch (e) {
+        return `${dateObj.getDate()}/${dateObj.getMonth() + 1}`;
+      }
+    }
+
+    // Bulletproof 3-tier image error handler (Primary -> Secondary CDN -> Rich Culinary Gradient SVG)
+    window.handleImgError = function(imgEl, cat, title) {
+      const step = parseInt(imgEl.dataset.errStep || '0', 10);
+      if (step === 0) {
+        imgEl.dataset.errStep = '1';
+        imgEl.src = CATEGORY_FALLBACKS[cat] || CATEGORY_FALLBACKS.main;
+      } else {
+        imgEl.style.display = 'none';
+        const fallback = imgEl.nextElementSibling;
+        if (fallback) fallback.classList.remove('hidden');
+      }
+    };
+
+    window.handleImgLoad = function(imgEl) {
+      imgEl.classList.remove('opacity-0');
+      if (imgEl.parentElement) imgEl.parentElement.classList.remove('img-shimmer');
+    };
+
+    function getCategoryIconSVG(cat) {
+      const icons = {
+        main: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>',
+        soup: '<path stroke-linecap="round" stroke-linejoin="round" d="M4 11h16M5 11a7 7 0 0014 0M9 7V5m3 2V4m3 3V5"/>',
+        dessert: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 3v3m-6 5h12l-1.5 9h-9L6 11z"/>',
+        salad: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 3c-4.5 3-7 7-7 11a7 7 0 0014 0c0-4-2.5-8-7-11z"/>',
+      };
+      return `<svg class="w-10 h-10 text-white/80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">${icons[cat] || icons.main}</svg>`;
+    }
+
+    function getPortionBadge(dish, section) {
+      if (dish.portion) return dish.portion;
+      if (section === 'main') return '250g';
+      if (section === 'appetizer' || section === 'salad') return '150g';
+      return '';
+    }
+
+    function getTagBadgeColor(tag) {
+      const map = {
+        fried: 'bg-amberbrand-500/15 text-amberbrand-600 dark:text-amberbrand-400 border-amberbrand-500/30',
+        chicken: 'bg-orange-500/15 text-orange-700 dark:text-orange-300 border-orange-500/25',
+        beef: 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/25',
+        seafood: 'bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/25',
+        pasta_rice: 'bg-yellow-500/15 text-yellow-700 dark:text-yellow-300 border-yellow-500/25',
+        veg: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/25',
+        sweet: 'bg-pink-500/15 text-pink-700 dark:text-pink-300 border-pink-500/25',
+      };
+      return map[tag] || 'bg-slate-100 text-slate-600 dark:bg-navy-800 dark:text-slate-300';
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const inner = document.getElementById('toast-inner');
+      inner.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2200);
+    }
+
+    /* =========================================================================
+       7. INTERACTIVE ACTIONS
+       ========================================================================= */
+    function applyTheme() {
+      document.documentElement.classList.toggle('dark', state.theme === 'dark');
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('newrest_theme', state.theme);
+      applyTheme();
+    }
+
+    function setLang(lang) {
+      state.lang = lang;
+      localStorage.setItem('newrest_lang', lang);
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'en' ? 'ltr' : 'rtl';
+      renderAll();
+    }
+
+    function setView(view) {
+      state.activeView = view;
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setMeal(meal) {
+      state.activeMeal = meal;
+      state.showFixedDrawer = false;
+      renderContent();
+    }
+
+    function toggleFixedDrawer() {
+      state.showFixedDrawer = !state.showFixedDrawer;
+      renderContent();
+    }
+
+    function goHomeToday() {
+      state.activeView = 'daily';
+      selectToday();
+    }
+
+    function selectToday() {
+      const t = new Date();
+      state.selectedDate = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+      state.activeMeal = getAutoMealByHour(t.getHours());
+      if (state.activeView !== 'daily' && state.activeView !== 'weekly') state.activeView = 'daily';
+      renderAll();
+    }
+
+    function selectTomorrow() {
+      const t = new Date();
+      t.setDate(t.getDate() + 1);
+      state.selectedDate = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+      if (state.activeView !== 'daily' && state.activeView !== 'weekly') state.activeView = 'daily';
+      renderAll();
+    }
+
+    function handleDatePicker(val) {
+      if (!val) return;
+      const [y, m, d] = val.split('-').map(Number);
+      state.selectedDate = new Date(y, m - 1, d);
+      if (state.activeView !== 'daily' && state.activeView !== 'weekly') state.activeView = 'daily';
+      renderAll();
+    }
+
+    function selectDayOffsetFromWeekStart(dayIdx) {
+      const sun = getStartOfWeekSunday(state.selectedDate);
+      sun.setDate(sun.getDate() + dayIdx);
+      state.selectedDate = sun;
+      if (state.activeView === 'weekly') state.activeView = 'daily';
+      renderAll();
+    }
+
+    function switchCycle(targetCycle) {
+      const currentCycle = getCycleForDate(state.selectedDate);
+      if (currentCycle !== targetCycle) {
+        const d = new Date(state.selectedDate);
+        d.setDate(d.getDate() + 7);
+        state.selectedDate = d;
+        renderAll();
+      }
+    }
+
+    function jumpToCycleDayMeal(cycle, dayIdx, meal) {
+      // Find nearest upcoming date matching cycle & dayIdx
+      const todayBase = new Date();
+      todayBase.setHours(0, 0, 0, 0);
+      for (let offset = 0; offset < 14; offset++) {
+        const cand = new Date(todayBase);
+        cand.setDate(todayBase.getDate() + offset);
+        if (getCycleForDate(cand) === cycle && cand.getDay() === dayIdx) {
+          state.selectedDate = cand;
+          break;
+        }
+      }
+      state.activeView = 'daily';
+      if (meal) state.activeMeal = meal;
+      closeDishModal();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleFavorite(event, dishKey) {
+      if (event) event.stopPropagation();
+      const idx = state.favorites.indexOf(dishKey);
+      const t = I18N[state.lang];
+      if (idx === -1) {
+        state.favorites.push(dishKey);
+        showToast('❤️ ' + t.addedFav);
+      } else {
+        state.favorites.splice(idx, 1);
+        showToast(t.removedFav);
+      }
+      localStorage.setItem('newrest_favs', JSON.stringify(state.favorites));
+      renderNavs();
+      renderContent();
+      if (state.modalDishKey === dishKey) renderDishModal(dishKey);
+    }
+
+    function handleSearchInput(val) {
+      state.searchQuery = val;
+      renderSearchResultsOnly();
+    }
+
+    function setSearchFilter(f) {
+      state.searchFilter = f;
+      renderContent();
+    }
+
+    /* =========================================================================
+       8. RENDERING: HEADER, HERO, NAVIGATION, WEEK STRIP
+       ========================================================================= */
+    function renderHeaderAndHero() {
+      const t = I18N[state.lang];
+      const cycle = getCycleForDate(state.selectedDate);
+      const today = new Date();
+      const isToday = isSameLocalDay(state.selectedDate, today);
+      const liveMeal = getAutoMealByHour(today.getHours());
+
+      // Header subtitle & active language pill
+      document.getElementById('header-subtitle').textContent = t.subtitle;
+      ['fa', 'ar', 'en'].forEach(l => {
+        const btn = document.getElementById(`lang-btn-${l}`);
+        if (l === state.lang) {
+          btn.className = 'px-2 sm:px-2.5 py-1.5 rounded-lg transition-all bg-navy-900 dark:bg-tealbrand-600 text-white shadow-sm';
+        } else {
+          btn.className = 'px-2 sm:px-2.5 py-1.5 rounded-lg transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-navy-800';
+        }
+      });
+
+      // Hero badges & title
+      document.getElementById('hero-live-text').textContent = isToday
+        ? `${t.liveServing}: ${t.meals[liveMeal]}`
+        : `${t.viewingDate}: ${t.days[state.selectedDate.getDay()]}`;
+
+      document.getElementById('hero-cycle-badge').textContent = cycle === 'A' ? t.cycleA : t.cycleB;
+      document.getElementById('hero-title').textContent = isToday
+        ? t.greetings[liveMeal]
+        : `${t.days[state.selectedDate.getDay()]} — ${cycle === 'A' ? t.cycleAShort : t.cycleBShort}`;
+
+      document.getElementById('hero-date-line').innerHTML = `
+        <svg class="w-4 h-4 text-tealbrand-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+        </svg>
+        <span>${formatDisplayDate(state.selectedDate, state.lang)}</span>
+        <span class="opacity-60 text-xs">(${toISODateLocal(state.selectedDate)})</span>
+      `;
+
+      // Quick controls
+      document.getElementById('btn-today').innerHTML = `
+        <span class="w-2 h-2 rounded-full bg-white ${isToday ? 'animate-ping' : ''}"></span>
+        <span>${t.today}</span>
+      `;
+      document.getElementById('btn-tomorrow').textContent = t.tomorrow;
+      document.getElementById('date-picker').value = toISODateLocal(state.selectedDate);
+
+      // Cycle Switcher buttons
+      const cA = document.getElementById('cycle-btn-A');
+      const cB = document.getElementById('cycle-btn-B');
+      cA.textContent = t.cycleA;
+      cB.textContent = t.cycleB;
+      const activeCycCls = 'py-1.5 px-2.5 rounded-lg text-xs font-bold transition-all text-center bg-white text-navy-900 shadow-sm';
+      const inactiveCycCls = 'py-1.5 px-2.5 rounded-lg text-xs font-bold transition-all text-center text-slate-300 hover:text-white hover:bg-white/10';
+      cA.className = cycle === 'A' ? activeCycCls : inactiveCycCls;
+      cB.className = cycle === 'B' ? activeCycCls : inactiveCycCls;
+
+      // 7-Day Strip (Sun..Sat)
+      const stripEl = document.getElementById('week-strip');
+      const weekStart = getStartOfWeekSunday(state.selectedDate);
+      let stripHTML = '';
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(weekStart);
+        d.setDate(weekStart.getDate() + i);
+        const sel = isSameLocalDay(d, state.selectedDate);
+        const isT = isSameLocalDay(d, today);
+        stripHTML += `
+          <button onclick="selectDayOffsetFromWeekStart(${i})" class="flex flex-col items-center justify-center py-2.5 px-1.5 rounded-2xl border transition-all min-w-[44px] ${
+            sel
+              ? 'bg-white text-navy-900 border-white shadow-lg scale-[1.02]'
+              : 'bg-white/10 text-white border-white/10 hover:bg-white/20'
+          }">
+            <span class="text-[11px] sm:text-xs font-bold truncate max-w-full">${t.daysShort[i]}</span>
+            <span class="text-[11px] sm:text-xs mt-0.5 font-semibold ${sel ? 'text-tealbrand-700' : 'text-slate-300'}">${formatShortDayNum(d, state.lang)}</span>
+            ${isT ? `<span class="mt-1 w-1.5 h-1.5 rounded-full ${sel ? 'bg-amberbrand-600' : 'bg-tealbrand-400'}"></span>` : '<span class="mt-1 h-1.5"></span>'}
+          </button>
+        `;
+      }
+      stripEl.innerHTML = stripHTML;
+
+      // Footer
+      document.getElementById('footer-text').textContent = t.footer;
+    }
+
+    function renderNavs() {
+      const t = I18N[state.lang];
+      const favCount = state.favorites.length;
+      const items = [
+        { id: 'daily', label: t.navDaily, icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>' },
+        { id: 'weekly', label: t.navWeekly, icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>' },
+        { id: 'search', label: t.navSearch, icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>' },
+        { id: 'favorites', label: t.navFavs, badge: favCount, icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>' }
+      ];
+
+      // Desktop nav
+      document.getElementById('desktop-nav').innerHTML = items.map(it => {
+        const active = state.activeView === it.id;
+        return `
+          <button onclick="setView('${it.id}')" class="px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all ${
+            active
+              ? 'bg-navy-900 dark:bg-tealbrand-600 text-white shadow-sm'
+              : 'text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-navy-800'
+          }">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">${it.icon}</svg>
+            <span>${it.label}</span>
+            ${it.badge > 0 ? `<span class="px-1.5 py-0.5 text-[10px] rounded-full ${active ? 'bg-white/25 text-white' : 'bg-rose-500 text-white'}">${it.badge}</span>` : ''}
+          </button>
+        `;
+      }).join('');
+
+      // Mobile bottom nav
+      document.getElementById('mobile-nav-grid').innerHTML = items.map(it => {
+        const active = state.activeView === it.id;
+        return `
+          <button onclick="setView('${it.id}')" class="relative flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition-all ${
+            active
+              ? 'text-tealbrand-600 dark:text-tealbrand-400 bg-tealbrand-600/10'
+              : 'text-slate-500 dark:text-slate-400'
+          }">
+            <svg class="w-5 h-5" fill="${active && it.id === 'favorites' ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">${it.icon}</svg>
+            <span class="text-[10px] font-bold mt-0.5 truncate max-w-full">${it.label}</span>
+            ${it.badge > 0 ? `<span class="absolute top-1 end-3 min-w-[16px] h-4 px-1 text-[9px] font-extrabold rounded-full bg-rose-500 text-white flex items-center justify-center">${it.badge}</span>` : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    /* =========================================================================
+       9. REUSABLE DISH CARD COMPONENT
+       ========================================================================= */
+    function renderDishCard(dishKey, section, extraHTML = '') {
+      const dish = DISHES[dishKey];
+      if (!dish) return '';
+      const t = I18N[state.lang];
+      const isFav = state.favorites.includes(dishKey);
+      const title = dish[state.lang] || dish.en;
+      const showSubEn = state.lang !== 'en';
+      const portion = getPortionBadge(dish, section);
+
+      return `
+        <article onclick="openDishModal('${dishKey}', '${section || dish.cat}')" class="group cursor-pointer bg-white dark:bg-navy-900/90 rounded-2xl overflow-hidden border border-slate-200/80 dark:border-navy-800 shadow-sm hover:shadow-xl hover:border-tealbrand-500/50 dark:hover:border-tealbrand-500/40 transition-all duration-300 flex flex-col animate-fade-up">
+          <!-- Dish Photography Container -->
+          <div class="relative aspect-[16/10] w-full overflow-hidden img-shimmer bg-slate-200 dark:bg-navy-800">
+            <img
+              src="${dish.img}"
+              alt="${title}"
+              loading="lazy"
+              onload="handleImgLoad(this)"
+              onerror="handleImgError(this, '${dish.cat}', '${title.replace(/'/g, '')}')"
+              class="w-full h-full object-cover opacity-0 group-hover:scale-105 transition-all duration-500"
+            />
+            <!-- Ultimate Graceful Offline Fallback -->
+            <div class="hidden absolute inset-0 bg-gradient-to-br from-navy-800 via-tealbrand-700 to-navy-900 flex flex-col items-center justify-center p-4 text-center">
+              ${getCategoryIconSVG(dish.cat)}
+              <span class="mt-2 text-xs font-bold text-white/90 line-clamp-2">${title}</span>
+            </div>
+
+            <!-- Subtle Bottom Gradient Overlay -->
+            <div class="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-black/45 to-transparent pointer-events-none"></div>
+
+            <!-- Portion Pill -->
+            ${portion ? `<span class="absolute bottom-2.5 start-2.5 px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-black/55 backdrop-blur-md text-white border border-white/15">${portion}</span>` : ''}
+
+            <!-- Crispy / Fried Special Badge -->
+            ${(dish.tags || []).includes('fried') ? `<span class="absolute top-2.5 start-2.5 px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-amberbrand-500 text-white shadow-sm">✨ ${t.filters.fried}</span>` : ''}
+
+            <!-- Favorite Button -->
+            <button onclick="toggleFavorite(event, '${dishKey}')" aria-label="Favorite" class="absolute top-2.5 end-2.5 w-8 h-8 rounded-xl backdrop-blur-md flex items-center justify-center transition-all ${
+              isFav
+                ? 'bg-rose-500 text-white shadow-md scale-105'
+                : 'bg-black/35 text-white hover:bg-rose-500'
+            }">
+              <svg class="w-4 h-4" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Dish Info -->
+          <div class="p-3.5 flex-1 flex flex-col justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-sm sm:text-[15px] text-navy-900 dark:text-white leading-snug group-hover:text-tealbrand-600 dark:group-hover:text-tealbrand-400 transition-colors">${title}</h3>
+              ${showSubEn ? `<p class="text-[11px] text-slate-400 dark:text-slate-400 font-medium mt-0.5 truncate" dir="ltr">${dish.en}</p>` : ''}
+            </div>
+
+            <!-- Dietary Tags -->
+            <div class="flex flex-wrap items-center gap-1 pt-1">
+              ${(dish.tags || []).slice(0, 2).map(tag => `
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold border ${getTagBadgeColor(tag)}">${t.filters[tag] || tag}</span>
+              `).join('')}
+            </div>
+
+            ${extraHTML}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderSectionBlock(title, badgeText, keys, sectionKey, colsClass = 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-4') {
+      return `
+        <div class="space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-1.5 h-6 rounded-full bg-gradient-to-b from-tealbrand-500 to-navy-700"></span>
+              <h3 class="text-base sm:text-lg font-extrabold text-navy-900 dark:text-white">${title}</h3>
+            </div>
+            ${badgeText ? `<span class="px-2.5 py-1 rounded-xl text-xs font-bold bg-slate-100 dark:bg-navy-900 text-slate-600 dark:text-slate-300 border border-slate-200/70 dark:border-navy-800">${badgeText}</span>` : ''}
+          </div>
+          <div class="grid ${colsClass} gap-3 sm:gap-4">
+            ${keys.map(k => renderDishCard(k, sectionKey)).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       10. VIEW 1: DAILY MENU VIEW
+       ========================================================================= */
+    function renderDailyView() {
+      const t = I18N[state.lang];
+      const cycle = getCycleForDate(state.selectedDate);
+      const dayIdx = state.selectedDate.getDay();
+      const dayMenu = SCHEDULE[cycle][dayIdx];
+      const autoMeal = getAutoMealByHour(new Date().getHours());
+      const isToday = isSameLocalDay(state.selectedDate, new Date());
+
+      const mealTabs = [
+        { id: 'breakfast', icon: '🌅', label: t.meals.breakfast, time: t.mealTimes.breakfast },
+        { id: 'lunch', icon: '☀️', label: t.meals.lunch, time: t.mealTimes.lunch },
+        { id: 'dinner', icon: '🌙', label: t.meals.dinner, time: t.mealTimes.dinner },
+        { id: 'all', icon: '🍽️', label: t.meals.all, time: '' },
+        { id: 'fixed', icon: '✨', label: t.meals.fixed, time: '' }
+      ];
+
+      let html = `
+        <!-- Meal Selector Bar -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          ${mealTabs.map(mt => {
+            const active = state.activeMeal === mt.id;
+            const isNow = isToday && mt.id === autoMeal;
+            return `
+              <button onclick="setMeal('${mt.id}')" class="shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-2xl border font-bold text-xs sm:text-sm transition-all ${
+                active
+                  ? 'bg-navy-900 dark:bg-tealbrand-600 text-white border-navy-900 dark:border-tealbrand-500 shadow-md'
+                  : 'bg-white dark:bg-navy-900 text-slate-700 dark:text-slate-200 border-slate-200/80 dark:border-navy-800 hover:border-tealbrand-500/50'
+              }">
+                <span class="text-base">${mt.icon}</span>
+                <span>${mt.label}</span>
+                ${isNow ? `<span class="w-2 h-2 rounded-full ${active ? 'bg-amberbrand-400' : 'bg-tealbrand-500'} animate-pulse"></span>` : ''}
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      const renderBreakfastBlock = () => `
+        <section class="space-y-6">
+          <div class="flex items-center justify-between bg-gradient-to-r from-amber-50 to-orange-50 dark:from-navy-900 dark:to-navy-900/60 border border-amber-200/70 dark:border-navy-800 rounded-2xl px-4 py-3">
+            <div class="flex items-center gap-2.5">
+              <span class="text-2xl">🌅</span>
+              <div>
+                <h2 class="text-lg sm:text-xl font-extrabold text-navy-900 dark:text-white">${t.meals.breakfast}</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400">${t.mealTimes.breakfast}</p>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-xl text-xs font-bold bg-white dark:bg-navy-800 text-amberbrand-600 dark:text-amberbrand-400 shadow-sm">${dayMenu.breakfast.length} ${t.itemsCount}</span>
+          </div>
+          ${renderSectionBlock(t.sections.breakfast_hot, '', dayMenu.breakfast, 'breakfast_hot', 'grid-cols-1 sm:grid-cols-3')}
+          ${renderFixedCollapsible(t.sections.fixed_breakfast, getFixedBreakfast(cycle))}
+        </section>
+      `;
+
+      const renderLunchOrDinnerBlock = (mealKey, emoji) => {
+        const m = dayMenu[mealKey];
+        const total = m.main.length + m.soup.length + m.appetizer.length + m.salad.length + m.dessert.length;
+        return `
+          <section class="space-y-7">
+            <div class="flex items-center justify-between bg-gradient-to-r from-teal-50 to-sky-50 dark:from-navy-900 dark:to-navy-900/60 border border-teal-200/70 dark:border-navy-800 rounded-2xl px-4 py-3">
+              <div class="flex items-center gap-2.5">
+                <span class="text-2xl">${emoji}</span>
+                <div>
+                  <h2 class="text-lg sm:text-xl font-extrabold text-navy-900 dark:text-white">${t.meals[mealKey]}</h2>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">${t.mealTimes[mealKey]}</p>
+                </div>
+              </div>
+              <span class="px-3 py-1 rounded-xl text-xs font-bold bg-white dark:bg-navy-800 text-tealbrand-700 dark:text-tealbrand-400 shadow-sm">${total} ${t.itemsCount}</span>
+            </div>
+
+            ${renderSectionBlock(t.sections.main, '250g', m.main, 'main', 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-5')}
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              ${renderSectionBlock(t.sections.soup, '', m.soup, 'soup', 'grid-cols-1')}
+              ${renderSectionBlock(t.sections.dessert, '', m.dessert, 'dessert', 'grid-cols-1')}
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              ${renderSectionBlock(t.sections.appetizer, '150g', m.appetizer, 'appetizer', 'grid-cols-2')}
+              ${renderSectionBlock(t.sections.salad, '150g', m.salad, 'salad', 'grid-cols-2')}
+            </div>
+
+            ${renderFixedCollapsible(t.sections.fixed_main, FIXED_LUNCH_DINNER)}
+          </section>
+        `;
+      };
+
+      const renderFixedCollapsible = (label, keys) => `
+        <div class="bg-white dark:bg-navy-900/70 rounded-2xl border border-slate-200/80 dark:border-navy-800 overflow-hidden">
+          <button onclick="toggleFixedDrawer()" class="w-full px-4 py-3.5 flex items-center justify-between text-start hover:bg-slate-50 dark:hover:bg-navy-800/50 transition-colors">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-xl bg-tealbrand-600/10 text-tealbrand-600 dark:text-tealbrand-400 flex items-center justify-center font-bold text-sm">✨</span>
+              <div>
+                <div class="font-bold text-sm text-navy-900 dark:text-white">${state.showFixedDrawer ? t.toggleFixedHide : t.toggleFixedShow}</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">${label} (${keys.length} ${t.itemsCount})</div>
+              </div>
+            </div>
+            <svg class="w-5 h-5 text-slate-400 transition-transform duration-300 ${state.showFixedDrawer ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          ${state.showFixedDrawer ? `
+            <div class="p-4 pt-1 border-t border-slate-100 dark:border-navy-800 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+              ${keys.map(k => renderDishCard(k, 'fixed')).join('')}
+            </div>
+          ` : ''}
+        </div>
+      `;
+
+      if (state.activeMeal === 'breakfast') {
+        html += renderBreakfastBlock();
+      } else if (state.activeMeal === 'lunch') {
+        html += renderLunchOrDinnerBlock('lunch', '☀️');
+      } else if (state.activeMeal === 'dinner') {
+        html += renderLunchOrDinnerBlock('dinner', '🌙');
+      } else if (state.activeMeal === 'fixed') {
+        html += `
+          <div class="space-y-8">
+            ${renderSectionBlock(t.sections.fixed_breakfast, `${getFixedBreakfast(cycle).length} ${t.itemsCount}`, getFixedBreakfast(cycle), 'fixed', 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5')}
+            ${renderSectionBlock(t.sections.fixed_main, `${FIXED_LUNCH_DINNER.length} ${t.itemsCount}`, FIXED_LUNCH_DINNER, 'fixed', 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5')}
+          </div>
+        `;
+      } else {
+        // All Meals
+        html += `
+          <div class="space-y-12">
+            ${renderBreakfastBlock()}
+            <hr class="border-slate-200 dark:border-navy-800" />
+            ${renderLunchOrDinnerBlock('lunch', '☀️')}
+            <hr class="border-slate-200 dark:border-navy-800" />
+            ${renderLunchOrDinnerBlock('dinner', '🌙')}
+          </div>
+        `;
+      }
+
+      return html;
+    }
+
+    /* =========================================================================
+       11. VIEW 2: WEEKLY OVERVIEW / MATRIX VIEW
+       ========================================================================= */
+    function renderWeeklyView() {
+      const t = I18N[state.lang];
+      const cycle = getCycleForDate(state.selectedDate);
+      const weekStart = getStartOfWeekSunday(state.selectedDate);
+      const today = new Date();
+
+      const chip = (key, sec) => {
+        const d = DISHES[key];
+        if (!d) return '';
+        const isFried = (d.tags || []).includes('fried');
+        return `
+          <button onclick="openDishModal('${key}', '${sec}')" class="inline-flex items-center gap-1.5 text-start px-2.5 py-1 rounded-lg text-xs font-semibold transition-all border ${
+            isFried
+              ? 'bg-amber-50 dark:bg-amberbrand-500/15 text-amberbrand-600 dark:text-amberbrand-400 border-amber-200 dark:border-amberbrand-500/30 hover:bg-amber-100'
+              : 'bg-slate-50 dark:bg-navy-800/80 text-slate-700 dark:text-slate-200 border-slate-200/70 dark:border-navy-700 hover:border-tealbrand-500'
+          }">
+            <img src="${d.img}" alt="" class="w-4 h-4 rounded-full object-cover shrink-0" onerror="this.style.display='none'" />
+            <span>${d[state.lang] || d.en}</span>
+          </button>
+        `;
+      };
+
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900 dark:text-white">${t.weeklyTitle} — ${cycle === 'A' ? t.cycleA : t.cycleB}</h2>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">${t.weeklySubtitle}</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4">
+            ${SCHEDULE[cycle].map((dayData, idx) => {
+              const d = new Date(weekStart);
+              d.setDate(weekStart.getDate() + idx);
+              const isT = isSameLocalDay(d, today);
+              const isSel = isSameLocalDay(d, state.selectedDate);
+              return `
+                <div class="bg-white dark:bg-navy-900 rounded-2xl border ${isSel ? 'border-tealbrand-500 ring-2 ring-tealbrand-500/20' : 'border-slate-200/80 dark:border-navy-800'} shadow-sm overflow-hidden">
+                  <div class="px-4 py-3 bg-slate-50/90 dark:bg-navy-800/60 border-b border-slate-200/70 dark:border-navy-800 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5">
+                      <span class="font-extrabold text-base text-navy-900 dark:text-white">${t.days[idx]}</span>
+                      <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">${formatShortDayNum(d, state.lang)}</span>
+                      ${isT ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-tealbrand-600 text-white">${t.today}</span>` : ''}
+                    </div>
+                    <button onclick="selectDayOffsetFromWeekStart(${idx})" class="text-xs font-bold text-tealbrand-600 dark:text-tealbrand-400 hover:underline flex items-center gap-1">
+                      <span>${t.jumpToDay}</span>
+                      <span>→</span>
+                    </button>
+                  </div>
+                  <div class="p-4 grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Breakfast -->
+                    <div class="space-y-2">
+                      <div class="text-xs font-extrabold text-amberbrand-600 dark:text-amberbrand-400 flex items-center gap-1">🌅 ${t.meals.breakfast}</div>
+                      <div class="flex flex-wrap gap-1.5">
+                        ${dayData.breakfast.map(k => chip(k, 'breakfast_hot')).join('')}
+                      </div>
+                    </div>
+                    <!-- Lunch -->
+                    <div class="space-y-2">
+                      <div class="text-xs font-extrabold text-tealbrand-700 dark:text-tealbrand-400 flex items-center gap-1">☀️ ${t.meals.lunch}</div>
+                      <div class="flex flex-wrap gap-1.5">
+                        ${dayData.lunch.main.map(k => chip(k, 'main')).join('')}
+                        ${dayData.lunch.soup.map(k => chip(k, 'soup')).join('')}
+                        ${dayData.lunch.dessert.map(k => chip(k, 'dessert')).join('')}
+                      </div>
+                    </div>
+                    <!-- Dinner -->
+                    <div class="space-y-2">
+                      <div class="text-xs font-extrabold text-navy-700 dark:text-sky-400 flex items-center gap-1">🌙 ${t.meals.dinner}</div>
+                      <div class="flex flex-wrap gap-1.5">
+                        ${dayData.dinner.main.map(k => chip(k, 'main')).join('')}
+                        ${dayData.dinner.soup.map(k => chip(k, 'soup')).join('')}
+                        ${dayData.dinner.dessert.map(k => chip(k, 'dessert')).join('')}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       12. VIEW 3: DISH FINDER / SEARCH VIEW
+       ========================================================================= */
+    function getFilteredSearchKeys() {
+      const q = normalizeText(state.searchQuery);
+      const allKeys = Object.keys(DISHES).filter(k => DISHES[k].cat !== 'fixed');
+      return allKeys.filter(k => {
+        const d = DISHES[k];
+        if (state.searchFilter !== 'all' && !(d.tags || []).includes(state.searchFilter)) {
+          return false;
+        }
+        if (!q) return true;
+        const haystack = normalizeText(`${d.fa} ${d.ar} ${d.en} ${(d.tags || []).join(' ')}`);
+        return haystack.includes(q);
+      });
+    }
+
+    function renderSearchResultsHTML() {
+      const t = I18N[state.lang];
+      const keys = getFilteredSearchKeys();
+      if (keys.length === 0) {
+        return `
+          <div class="text-center py-16 bg-white dark:bg-navy-900 rounded-3xl border border-slate-200/80 dark:border-navy-800">
+            <div class="text-4xl mb-3">🔍</div>
+            <p class="font-bold text-slate-600 dark:text-slate-300">${t.noResults}</p>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+          ${keys.map(k => {
+            const occs = DISH_OCCURRENCES[k] || [];
+            const schedHTML = `
+              <div class="pt-2 mt-1 border-t border-slate-100 dark:border-navy-800 flex flex-wrap gap-1">
+                ${occs.slice(0, 3).map(o => `
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-navy-900/5 dark:bg-navy-800 text-navy-800 dark:text-tealbrand-400">
+                    ${o.cycle === 'A' ? t.cycleAShort : t.cycleBShort} • ${t.daysShort[o.dayIdx]} • ${t.meals[o.meal]}
+                  </span>
+                `).join('')}
+                ${occs.length > 3 ? `<span class="text-[10px] font-bold text-slate-400">+${occs.length - 3}</span>` : ''}
+              </div>
+            `;
+            return renderDishCard(k, DISHES[k].cat, schedHTML);
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderSearchResultsOnly() {
+      const container = document.getElementById('search-results-container');
+      if (container) container.innerHTML = renderSearchResultsHTML();
+    }
+
+    function renderSearchView() {
+      const t = I18N[state.lang];
+      const filterKeys = ['all', 'fried', 'chicken', 'beef', 'seafood', 'pasta_rice', 'veg', 'sweet'];
+
+      return `
+        <div class="space-y-5">
+          <div class="bg-white dark:bg-navy-900 p-4 sm:p-6 rounded-3xl border border-slate-200/80 dark:border-navy-800 shadow-sm space-y-4">
+            <div>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900 dark:text-white">${t.searchTitle}</h2>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">${t.searchSubtitle}</p>
+            </div>
+
+            <!-- Search Input -->
+            <div class="relative">
+              <svg class="w-5 h-5 text-slate-400 absolute top-1/2 -translate-y-1/2 start-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+              </svg>
+              <input
+                type="text"
+                id="dish-search-input"
+                value="${state.searchQuery.replace(/"/g, '&quot;')}"
+                oninput="handleSearchInput(this.value)"
+                placeholder="${t.searchPlaceholder}"
+                class="w-full ps-12 pe-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-navy-700 text-sm font-medium text-navy-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-tealbrand-500"
+              />
+            </div>
+
+            <!-- Quick Filter Chips -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+              ${filterKeys.map(fk => {
+                const active = state.searchFilter === fk;
+                return `
+                  <button onclick="setSearchFilter('${fk}')" class="shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold border transition-all ${
+                    active
+                      ? 'bg-tealbrand-600 text-white border-tealbrand-600 shadow-sm'
+                      : 'bg-slate-50 dark:bg-navy-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-navy-700 hover:border-tealbrand-500'
+                  }">${t.filters[fk]}</button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div id="search-results-container">
+            ${renderSearchResultsHTML()}
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       13. VIEW 4: FAVORITES VIEW (WITH NEXT SERVING COUNTDOWN)
+       ========================================================================= */
+    function renderFavoritesView() {
+      const t = I18N[state.lang];
+      const validFavs = state.favorites.filter(k => DISHES[k]);
+
+      if (validFavs.length === 0) {
+        return `
+          <div class="text-center py-20 px-4 bg-white dark:bg-navy-900 rounded-3xl border border-slate-200/80 dark:border-navy-800 shadow-sm max-w-xl mx-auto">
+            <div class="w-16 h-16 rounded-2xl bg-rose-500/10 text-rose-500 flex items-center justify-center mx-auto mb-4 text-3xl">❤️</div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-navy-900 dark:text-white">${t.favEmpty}</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-2">${t.favEmptyHint}</p>
+            <button onclick="setView('search')" class="mt-6 px-5 py-2.5 rounded-xl bg-tealbrand-600 hover:bg-tealbrand-500 text-white text-sm font-bold shadow-sm transition-all">${t.navSearch}</button>
+          </div>
+        `;
+      }
+
+      // Sort by soonest upcoming serving date
+      const sorted = [...validFavs].sort((a, b) => {
+        const na = getNextServingInfo(a);
+        const nb = getNextServingInfo(b);
+        return (na ? na.offset : 99) - (nb ? nb.offset : 99);
+      });
+
+      return `
+        <div class="space-y-5">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900 dark:text-white">${t.favTitle}</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">${t.favSubtitle}</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+            ${sorted.map(k => {
+              const next = getNextServingInfo(k);
+              let nextHTML = '';
+              if (next) {
+                const when = next.offset === 0 ? t.nextToday : (next.offset === 1 ? t.nextTomorrow : t.nextInDays(next.offset));
+                nextHTML = `
+                  <div class="pt-2 mt-1 border-t border-slate-100 dark:border-navy-800 flex items-center justify-between gap-2 text-[11px] font-bold">
+                    <span class="text-tealbrand-700 dark:text-tealbrand-400">📅 ${t.modalNextServed}: ${when}</span>
+                    <span class="text-slate-500 dark:text-slate-400">${t.daysShort[next.dayIdx]} (${t.meals[next.meal]})</span>
+                  </div>
+                `;
+              } else {
+                nextHTML = `
+                  <div class="pt-2 mt-1 border-t border-slate-100 dark:border-navy-800 text-[11px] font-bold text-tealbrand-600 dark:text-tealbrand-400">
+                    ✨ ${t.meals.fixed}
+                  </div>
+                `;
+              }
+              return renderDishCard(k, DISHES[k].cat, nextHTML);
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       14. DISH DETAIL MODAL
+       ========================================================================= */
+    function openDishModal(dishKey, section) {
+      state.modalDishKey = dishKey;
+      renderDishModal(dishKey, section);
+      const modal = document.getElementById('dish-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDishModal() {
+      state.modalDishKey = null;
+      const modal = document.getElementById('dish-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === 'dish-modal') closeDishModal();
+    }
+
+    function renderDishModal(dishKey, section) {
+      const dish = DISHES[dishKey];
+      if (!dish) return;
+      const t = I18N[state.lang];
+      const isFav = state.favorites.includes(dishKey);
+      const occs = DISH_OCCURRENCES[dishKey] || [];
+      const next = getNextServingInfo(dishKey);
+      const portion = getPortionBadge(dish, section || dish.cat);
+      const desc = (dish.desc && dish.desc[state.lang]) || t.defaultDesc[dish.cat] || t.defaultDesc.main;
+
+      const panel = document.getElementById('dish-modal-panel');
+      panel.innerHTML = `
+        <!-- Modal Hero Photo -->
+        <div class="relative aspect-[16/9] w-full bg-navy-900 overflow-hidden">
+          <img
+            src="${dish.img}"
+            alt="${dish[state.lang]}"
+            onerror="handleImgError(this, '${dish.cat}', '${dish[state.lang].replace(/'/g, '')}')"
+            class="w-full h-full object-cover"
+          />
+          <div class="hidden absolute inset-0 bg-gradient-to-br from-navy-800 via-tealbrand-700 to-navy-900 flex flex-col items-center justify-center p-6 text-center">
+            ${getCategoryIconSVG(dish.cat)}
+            <span class="mt-2 text-base font-bold text-white">${dish[state.lang]}</span>
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-transparent to-black/30"></div>
+
+          <!-- Top Controls -->
+          <div class="absolute top-4 inset-x-4 flex items-center justify-between">
+            <button onclick="toggleFavorite(event, '${dishKey}')" class="px-3.5 py-2 rounded-xl backdrop-blur-md text-xs font-bold flex items-center gap-1.5 transition-all ${
+              isFav ? 'bg-rose-500 text-white' : 'bg-black/45 text-white hover:bg-rose-500'
+            }">
+              <svg class="w-4 h-4" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+              </svg>
+              <span>${t.navFavs}</span>
+            </button>
+            <button onclick="closeDishModal()" class="w-9 h-9 rounded-xl bg-black/45 hover:bg-black/70 backdrop-blur-md text-white flex items-center justify-center transition-all" aria-label="${t.close}">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Bottom Title on Image -->
+          <div class="absolute bottom-4 inset-x-5 text-white">
+            <h2 class="text-xl sm:text-2xl font-extrabold leading-tight">${dish[state.lang]}</h2>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-200 mt-1.5 font-medium">
+              <span>🇮🇷 ${dish.fa}</span>
+              <span>•</span>
+              <span>🇶🇦 ${dish.ar}</span>
+              <span>•</span>
+              <span dir="ltr">🇬🇧 ${dish.en}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal Body -->
+        <div class="p-5 sm:p-6 space-y-5">
+          <!-- Description -->
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">${desc}</p>
+
+          <!-- Meta Badges (Portion + Tags + Next Served) -->
+          <div class="flex flex-wrap items-center gap-2">
+            ${portion ? `<span class="px-3 py-1 rounded-xl text-xs font-extrabold bg-navy-900/10 dark:bg-navy-800 text-navy-900 dark:text-white">${t.portion}: ${portion}</span>` : ''}
+            ${(dish.tags || []).map(tag => `
+              <span class="px-3 py-1 rounded-xl text-xs font-bold border ${getTagBadgeColor(tag)}">${t.filters[tag] || tag}</span>
+            `).join('')}
+          </div>
+
+          ${next ? `
+            <div class="p-3.5 rounded-2xl bg-teal-50 dark:bg-tealbrand-600/15 border border-teal-200 dark:border-tealbrand-500/30 flex items-center justify-between gap-3">
+              <div class="text-xs sm:text-sm font-bold text-tealbrand-700 dark:text-tealbrand-400">
+                📅 ${t.modalNextServed}: ${next.offset === 0 ? t.nextToday : (next.offset === 1 ? t.nextTomorrow : t.nextInDays(next.offset))} — ${t.days[next.dayIdx]} (${t.meals[next.meal]})
+              </div>
+              <button onclick="jumpToCycleDayMeal('${next.cycle}', ${next.dayIdx}, '${next.meal}')" class="shrink-0 px-3 py-1.5 rounded-xl bg-tealbrand-600 hover:bg-tealbrand-500 text-white text-xs font-bold transition-all">
+                ${t.jumpToDay}
+              </button>
+            </div>
+          ` : ''}
+
+          <!-- All Scheduled Servings -->
+          <div class="space-y-2.5">
+            <h4 class="text-xs font-extrabold uppercase tracking-wide text-slate-500 dark:text-slate-400">${t.modalServedOn}</h4>
+            ${occs.length > 0 ? `
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                ${occs.map(o => `
+                  <button onclick="jumpToCycleDayMeal('${o.cycle}', ${o.dayIdx}, '${o.meal}')" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-navy-800/80 hover:bg-teal-50 dark:hover:bg-navy-800 border border-slate-200/80 dark:border-navy-700 transition-all text-start">
+                    <div>
+                      <div class="text-xs font-extrabold text-navy-900 dark:text-white">${t.days[o.dayIdx]} — ${t.meals[o.meal]}</div>
+                      <div class="text-[11px] font-semibold text-tealbrand-600 dark:text-tealbrand-400 mt-0.5">${o.cycle === 'A' ? t.cycleA : t.cycleB}</div>
+                    </div>
+                    <span class="text-slate-400 text-sm">→</span>
+                  </button>
+                `).join('')}
+              </div>
+            ` : `
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-navy-800 text-xs font-bold text-slate-600 dark:text-slate-300">
+                ✨ ${t.modalFixedDaily}
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       15. MASTER RENDER PIPELINE & INITIALIZATION
+       ========================================================================= */
+    function renderContent() {
+      const container = document.getElementById('app-content');
+      if (state.activeView === 'daily') {
+        container.innerHTML = renderDailyView();
+      } else if (state.activeView === 'weekly') {
+        container.innerHTML = renderWeeklyView();
+      } else if (state.activeView === 'search') {
+        container.innerHTML = renderSearchView();
+      } else if (state.activeView === 'favorites') {
+        container.innerHTML = renderFavoritesView();
+      }
+    }
+
+    function renderAll() {
+      renderHeaderAndHero();
+      renderNavs();
+      renderContent();
+    }
+
+    // Keyboard ESC to close modal
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && state.modalDishKey) closeDishModal();
+    });
+
+    // Boot App
+    (function init() {
+      applyTheme();
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = state.lang === 'en' ? 'ltr' : 'rtl';
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

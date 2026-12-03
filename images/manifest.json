@@ -1,0 +1,846 @@
+{
+  "cheese-labneh": {
+    "source": "Wikipedia (Strained_yogurt)",
+    "en": "Cheese / Labneh"
+  },
+  "butter-jam-honey": {
+    "source": "Wikimedia Commons (In suite breakfast experience (3119861609).jpg)",
+    "en": "Butter / Jam / Honey"
+  },
+  "green-black-olives": {
+    "source": "Wikimedia Commons (Fresh green olives and black olives served at a )",
+    "en": "Green / Black Olives"
+  },
+  "fruit-juice": {
+    "source": "Wikipedia (Orange_juice)",
+    "en": "Fruit Juice"
+  },
+  "sliced-cucumber-tomato": {
+    "source": "Wikimedia Commons (DFC 4014 Freshly made steak tartare on crusty ro)",
+    "en": "Sliced Cucumber / Tomato"
+  },
+  "karak-tea-coffee": {
+    "source": "Wikipedia (Masala_chai)",
+    "en": "Karak Tea / Coffee"
+  },
+  "mineral-water": {
+    "source": "Wikimedia Commons (Bottle of medicinal water, France, 1928 Wellcome)",
+    "en": "Mineral Water"
+  },
+  "milk": {
+    "source": "Wikipedia (Milk)",
+    "en": "Milk (FF / LF)"
+  },
+  "laban-drink": {
+    "source": "Wikipedia (Ayran)",
+    "en": "Laban Drink"
+  },
+  "yogurt": {
+    "source": "Wikipedia (Yogurt)",
+    "en": "Yogurt"
+  },
+  "arabic-bread": {
+    "source": "Wikipedia (Pita)",
+    "en": "Brown / White Arabic Bread"
+  },
+  "white-arabic-bread": {
+    "source": "Wikipedia (Pita)",
+    "en": "White Arabic Bread"
+  },
+  "toast-bread": {
+    "source": "Wikipedia (Toast_(food))",
+    "en": "Brown / White Toast"
+  },
+  "corn-flakes-oats": {
+    "source": "Wikipedia (Corn_flakes)",
+    "en": "Corn Flakes / Choc. / Oats"
+  },
+  "baguette-bread": {
+    "source": "Wikipedia (Baguette)",
+    "en": "Baguette Bread"
+  },
+  "croissant-muffin": {
+    "source": "Wikipedia (Croissant)",
+    "en": "Croissant / Muffin"
+  },
+  "boiled-fried-eggs": {
+    "source": "Wikipedia (Fried_egg)",
+    "en": "Boiled / Fried Eggs"
+  },
+  "fresh-fruit-basket": {
+    "source": "Wikimedia Commons (Fresh apples and vitamin C supplement in a woode)",
+    "en": "Fresh Fruit Basket"
+  },
+  "soft-drinks": {
+    "source": "Wikimedia Commons (Snow in Western United States (MODIS 2020-12-25))",
+    "en": "Soft Drinks"
+  },
+  "fried-eggs-cheese": {
+    "source": "Wikimedia Commons (Kejriwal- Two fried eggs on chili cheese toast.j)",
+    "en": "Boiled / Fried Eggs w/ Cheese"
+  },
+  "shakshuka": {
+    "source": "Wikipedia (Shakshouka)",
+    "en": "Boiled Eggs / Shakshuka"
+  },
+  "scrambled-eggs": {
+    "source": "Wikipedia (Scrambled_eggs)",
+    "en": "Boiled / Scrambled Eggs"
+  },
+  "classic-omelet": {
+    "source": "Wikipedia (Omelette)",
+    "en": "Boiled Eggs / Classic Omelet"
+  },
+  "sunny-side-up-eggs": {
+    "source": "Wikimedia Commons (Liat Portal for Foodie Disorder - Sunny-Side Egg)",
+    "en": "Boiled / Sunny Side Up Eggs"
+  },
+  "cheese-omelet": {
+    "source": "Wikimedia Commons (Omelette on a plate.jpg)",
+    "en": "Boiled Eggs / Cheese Omelet"
+  },
+  "chicken-sausages": {
+    "source": "Wikipedia (Breakfast_sausage)",
+    "en": "Chicken Sausages"
+  },
+  "mushroom-omelet": {
+    "source": "Wikimedia Commons (Mushroom Omelette - Breakfast At Tiffany's Brigh)",
+    "en": "Boiled Eggs / Mushroom Omelet"
+  },
+  "chicken-sausage-carrots": {
+    "source": "Wikimedia Commons (Stir-fried carrot and Japanese radish with miso )",
+    "en": "Chicken Sausage with Carrots"
+  },
+  "balalit-with-egg": {
+    "source": "Wikipedia (Balaleet)",
+    "en": "Balalit with Egg"
+  },
+  "falafel-sandwich": {
+    "source": "Wikipedia (Falafel)",
+    "en": "Falafel Sandwich"
+  },
+  "mashed-potato": {
+    "source": "Wikipedia (Mashed_potato)",
+    "en": "Mashed Potato"
+  },
+  "chicken-liver": {
+    "source": "Wikimedia Commons (Hähnchen-Leber Fröschbrunna Kronach.jpg)",
+    "en": "Chicken Liver"
+  },
+  "pancake": {
+    "source": "Wikipedia (Pancake)",
+    "en": "Pancake"
+  },
+  "sauteed-potato": {
+    "source": "Wikipedia (Home_fries)",
+    "en": "Sautéed Potato"
+  },
+  "foul-with-tomato": {
+    "source": "TheMealDB (Ful Medames)",
+    "en": "Foul with Tomato"
+  },
+  "falafel-wrap": {
+    "source": "Wikimedia Commons (Falafel Bolognese with Rice, Falafel & Houmous W)",
+    "en": "Falafel Wrap"
+  },
+  "foul-medames": {
+    "source": "Wikipedia (Ful_medames)",
+    "en": "Foul Medames"
+  },
+  "assorted-fatayer": {
+    "source": "Wikipedia (Fatayer)",
+    "en": "Assorted Fatayer"
+  },
+  "oatmeal-with-milk": {
+    "source": "Wikipedia (Oatmeal)",
+    "en": "Oatmeal with Milk"
+  },
+  "sauteed-veg": {
+    "source": "Wikimedia Commons (9568Sautéed Mixed vegetables with cheesy fried c)",
+    "en": "Sautéed Vegetables"
+  },
+  "veggie-quesadilla": {
+    "source": "Wikipedia (Quesadilla)",
+    "en": "Veggie Quesadilla"
+  },
+  "potato-rosti": {
+    "source": "Wikipedia (Rösti)",
+    "en": "Potato Rosti"
+  },
+  "hot-dog-rolls": {
+    "source": "Wikipedia (Pigs_in_a_blanket)",
+    "en": "Hot Dog Rolls"
+  },
+  "lentil-soup": {
+    "source": "Wikipedia (Lentil_soup)",
+    "en": "Lentil Soup"
+  },
+  "chicken-wrap": {
+    "source": "Wikimedia Commons (Chicken wrapped in pancetta; food dish of Italy.)",
+    "en": "Chicken Wrap"
+  },
+  "mushroom-soup": {
+    "source": "Wikipedia (Cream_of_mushroom_soup)",
+    "en": "Mushroom Soup"
+  },
+  "harira-soup": {
+    "source": "Wikipedia (Harira)",
+    "en": "Harira Soup"
+  },
+  "chicken-corn-soup": {
+    "source": "Wikipedia (Corn_soup)",
+    "en": "Chicken Corn Soup"
+  },
+  "chicken-vermicelli-soup": {
+    "source": "Wikipedia (Chicken_soup)",
+    "en": "Chicken Vermicelli Soup"
+  },
+  "potato-soup": {
+    "source": "Wikimedia Commons (Mon Plaisir, Covent Garden, London (3717184145).)",
+    "en": "Potato Soup"
+  },
+  "lentil-rice-salad": {
+    "source": "Wikimedia Commons (Liat Portal for Foodie Disorder - Easy lunch wit)",
+    "en": "Lentil Rice Salad"
+  },
+  "vermicelli-soup": {
+    "source": "Wikimedia Commons (牛筋丸鱼丸米粉 Beef Tendon Balls and Fish Balls with Ri)",
+    "en": "Vermicelli Soup"
+  },
+  "muhammara": {
+    "source": "Wikipedia (Muhammara)",
+    "en": "Muhammara"
+  },
+  "babaganouj": {
+    "source": "Wikipedia (Baba_ghanoush)",
+    "en": "Babaganouj"
+  },
+  "roast-beef-carpaccio": {
+    "source": "Wikipedia (Carpaccio)",
+    "en": "Roast Beef Carpaccio"
+  },
+  "tuna-nicoise": {
+    "source": "Wikipedia (Salade_niçoise)",
+    "en": "Tuna Nicoise Salad"
+  },
+  "eggplant-mutable": {
+    "source": "Wikimedia Commons (Moutabel.JPG)",
+    "en": "Eggplant Mutable"
+  },
+  "rahab-mutable": {
+    "source": "Wikimedia Commons (Caviar d'aubergine fumée.jpg)",
+    "en": "Rahab Mutable"
+  },
+  "chicken-terrine": {
+    "source": "Wikipedia (Terrine_(food))",
+    "en": "Chicken Terrine"
+  },
+  "tabbouleh": {
+    "source": "Wikipedia (Tabbouleh)",
+    "en": "Tabbouleh"
+  },
+  "tzatziki": {
+    "source": "Wikipedia (Tzatziki)",
+    "en": "Tzatziki"
+  },
+  "hummus-tahina": {
+    "source": "Wikipedia (Hummus)",
+    "en": "Hummus Tahina"
+  },
+  "roasted-pepper-dip": {
+    "source": "Wikipedia (Ajvar)",
+    "en": "Roasted Pepper Dip"
+  },
+  "marinated-sliced-olives": {
+    "source": "Wikimedia Commons (Olives stuffed with garlic.jpg)",
+    "en": "Marinated Sliced Olives"
+  },
+  "mix-olives": {
+    "source": "Wikimedia Commons (Sechium edule dish Chayote Slaw.jpg)",
+    "en": "Mix Olives"
+  },
+  "pickled-vegetables": {
+    "source": "Wikipedia (Torshi)",
+    "en": "Pickled Vegetables"
+  },
+  "raita-cucumber": {
+    "source": "Wikipedia (Raita)",
+    "en": "Raita with Cucumber"
+  },
+  "smoked-chicken-sliced": {
+    "source": "Wikimedia Commons (Valentine roses (6877465121).jpg)",
+    "en": "Smoked Chicken Sliced"
+  },
+  "chickpeas": {
+    "source": "Wikimedia Commons (Dawoodi Bohra Patvelia.jpg)",
+    "en": "Chickpeas"
+  },
+  "corn-beans-salad": {
+    "source": "Wikimedia Commons (DZ3 0607 A colorful salad bar lined with fresh t)",
+    "en": "Corn & Beans Salad"
+  },
+  "coleslaw-salad": {
+    "source": "Wikipedia (Coleslaw)",
+    "en": "Coleslaw Salad"
+  },
+  "rocket-parmesan-salad": {
+    "source": "Wikimedia Commons (Peach Salad (7623705344).jpg)",
+    "en": "Rocket & Parmesan Salad"
+  },
+  "marinated-artichokes": {
+    "source": "Wikimedia Commons (Salad of mixed greens, smoked Kieler sprats, mar)",
+    "en": "Marinated Artichokes"
+  },
+  "quinoa-tabouleh": {
+    "source": "Wikimedia Commons (Salads - Bam's Kitchen 2024-04-02.jpg)",
+    "en": "Quinoa Tabouleh"
+  },
+  "lentil-salad": {
+    "source": "Wikimedia Commons (Healthy Lentil Salad (Unsplash).jpg)",
+    "en": "Lentil Salad"
+  },
+  "fattoush-salad": {
+    "source": "Wikipedia (Fattoush)",
+    "en": "Fattoush Salad"
+  },
+  "chickpeas-salad": {
+    "source": "Wikimedia Commons (Alu Kabli.jpg)",
+    "en": "Chickpeas Salad"
+  },
+  "garden-salad": {
+    "source": "Wikipedia (Garden_salad)",
+    "en": "Garden Salad"
+  },
+  "caprese-salad": {
+    "source": "Wikipedia (Caprese_salad)",
+    "en": "Caprese Salad"
+  },
+  "bulgur-salad": {
+    "source": "Wikipedia (Kısır)",
+    "en": "Bulgur Salad"
+  },
+  "tomato-cucumber-salad": {
+    "source": "Wikipedia (Shirazi_salad)",
+    "en": "Tomato & Cucumber Salad"
+  },
+  "mix-green-salad": {
+    "source": "Wikimedia Commons (Salad Time (8484962054).jpg)",
+    "en": "Mix Green Salad"
+  },
+  "russian-salad": {
+    "source": "Wikipedia (Olivier_salad)",
+    "en": "Russian Salad"
+  },
+  "mushroom-salad": {
+    "source": "Wikimedia Commons (Grilled portabella mushroom burger.jpg)",
+    "en": "Mushroom Salad"
+  },
+  "black-olives-salad": {
+    "source": "Wikimedia Commons (Fresh salad with arugula, cabbage and tomato in )",
+    "en": "Black Olives Salad"
+  },
+  "waldorf-salad": {
+    "source": "Wikipedia (Waldorf_salad)",
+    "en": "Waldorf Salad"
+  },
+  "greek-salad": {
+    "source": "Wikipedia (Greek_salad)",
+    "en": "Greek Salad"
+  },
+  "exotic-salad": {
+    "source": "Wikimedia Commons (Kenny's Tropical Salad (2138706955).jpg)",
+    "en": "Exotic Salad"
+  },
+  "moroccan-salad": {
+    "source": "Wikimedia Commons (Leftovers bento (3945749399).jpg)",
+    "en": "Moroccan Salad"
+  },
+  "oriental-salad": {
+    "source": "Wikipedia (Arab_salad)",
+    "en": "Oriental Salad"
+  },
+  "sweet-corn-salad": {
+    "source": "Wikimedia Commons (Salad of mixed greens, smoked Kieler sprats, mar)",
+    "en": "Sweet Corn Salad"
+  },
+  "green-salad": {
+    "source": "Wikimedia Commons (Salad, Romaine lettuce, cucumber, tomato, green )",
+    "en": "Green Salad"
+  },
+  "couscous-salad": {
+    "source": "Wikimedia Commons (Endive, avocado and couscous salad - Ensalada de)",
+    "en": "Couscous Salad"
+  },
+  "potato-salad": {
+    "source": "Wikipedia (Potato_salad)",
+    "en": "Potato Salad"
+  },
+  "carrot-raisins-salad": {
+    "source": "Wikipedia (Carrot_salad)",
+    "en": "Carrot & Raisins Salad"
+  },
+  "lentil-tomato-salad": {
+    "source": "Wikimedia Commons (Bengali Dal Pakora RedLentilFritter.JPG)",
+    "en": "Lentil & Tomato Salad"
+  },
+  "rocca-salad": {
+    "source": "Wikimedia Commons (Fresh salad with arugula, cabbage and tomato in )",
+    "en": "Rocca Salad"
+  },
+  "pasta-salad": {
+    "source": "Wikipedia (Pasta_salad)",
+    "en": "Pasta Salad"
+  },
+  "red-beans-salad": {
+    "source": "Wikipedia (Bean_salad)",
+    "en": "Red Beans Salad"
+  },
+  "poke-salad": {
+    "source": "Wikipedia (Poke_(dish))",
+    "en": "Poke Salad"
+  },
+  "chicken-curry": {
+    "source": "TheMealDB (Katsu Chicken curry)",
+    "en": "Chicken Curry"
+  },
+  "mix-veg-salad": {
+    "source": "Wikimedia Commons (Liat Portal for Foodie Disorder - Mixed vegetabl)",
+    "en": "Mix Veg Salad"
+  },
+  "italian-salad": {
+    "source": "Wikimedia Commons (Lasanga and salad.jpg)",
+    "en": "Italian Salad"
+  },
+  "white-rice": {
+    "source": "Wikipedia (White_rice)",
+    "en": "White Rice"
+  },
+  "senia-beef-kofta": {
+    "source": "Wikipedia (Kofta)",
+    "en": "Senia Beef Kofta"
+  },
+  "raita-salad": {
+    "source": "Wikimedia Commons (Green Chicken with Rice and cucumber salad top s)",
+    "en": "Raita Salad"
+  },
+  "samboussa": {
+    "source": "Wikipedia (Samosa)",
+    "en": "Samboussa"
+  },
+  "roasted-chicken": {
+    "source": "Wikipedia (Roast_chicken)",
+    "en": "Roasted Chicken"
+  },
+  "steamed-rice": {
+    "source": "Wikimedia Commons (Steamed rice in bowl 01.jpg)",
+    "en": "Steamed Rice"
+  },
+  "grilled-vegetable": {
+    "source": "Wikimedia Commons (Assortment-of-Chinese-Dishes-01.jpg)",
+    "en": "Grilled Vegetables"
+  },
+  "baked-fish-herbs": {
+    "source": "Wikimedia Commons (Brachsenfilet Katoffelsalat Sonne Bischberg.jpg)",
+    "en": "Baked Fish with Herbs"
+  },
+  "roasted-herbed-chicken": {
+    "source": "Wikimedia Commons (Creamy Herb Roast Chicken.jpg)",
+    "en": "Herbed Roasted Chicken"
+  },
+  "vegetable-biryani": {
+    "source": "Wikimedia Commons (Veg Biryani Recipe - A Delicious And Easy Rice R)",
+    "en": "Vegetable Biryani"
+  },
+  "baked-fish-fillet": {
+    "source": "Wikimedia Commons (Good dinners for every day in the year (1886) (1)",
+    "en": "Baked Fish Fillet"
+  },
+  "potato-wedges": {
+    "source": "Wikipedia (Potato_wedges)",
+    "en": "Potato Wedges"
+  },
+  "ratatouille": {
+    "source": "Wikipedia (Ratatouille)",
+    "en": "Ratatouille with Sauce"
+  },
+  "chicken-bbq": {
+    "source": "Wikipedia (Barbecue_chicken)",
+    "en": "BBQ Chicken"
+  },
+  "fried-rice": {
+    "source": "Wikipedia (Fried_rice)",
+    "en": "Fried Rice"
+  },
+  "mix-grilled-chicken": {
+    "source": "Wikimedia Commons (Iraqi Mixed Grill Platter with Traditional Accom)",
+    "en": "Mix Grilled Chicken"
+  },
+  "saffron-seafood": {
+    "source": "Wikimedia Commons (Seafoods paella.jpg)",
+    "en": "Saffron Seafood"
+  },
+  "fried-cauliflower": {
+    "source": "Wikimedia Commons (Zahra.jpg)",
+    "en": "Fried Cauliflower"
+  },
+  "sauteed-cauliflower": {
+    "source": "Wikimedia Commons (Liat Portal for Foodie Disorder - Roasted Orange)",
+    "en": "Sautéed Cauliflower"
+  },
+  "beef-with-veg": {
+    "source": "Wikimedia Commons (Stir-fried beef, Fire Town, Montparnasse, Paris )",
+    "en": "Beef with Vegetables"
+  },
+  "potato-cube-paprika": {
+    "source": "Wikipedia (Patatas_bravas)",
+    "en": "Potato Cube Paprika"
+  },
+  "vegetable-tagine": {
+    "source": "Wikimedia Commons (TAGINE COOKED CHICKEN AND VEGETABLES WITH MINT T)",
+    "en": "Vegetable Tagine with Sauce"
+  },
+  "meatballs-tomato-sauce": {
+    "source": "Wikipedia (Meatball)",
+    "en": "Meatballs in Tomato Sauce"
+  },
+  "grilled-chicken-breast": {
+    "source": "Wikimedia Commons (Grilled chicken breast, Santo Domingo, La Palma.)",
+    "en": "Grilled Chicken Breast"
+  },
+  "grilled-chicken": {
+    "source": "Wikimedia Commons (Korean Spicy Charcoal-grilled Chicken.jpg)",
+    "en": "Grilled Chicken"
+  },
+  "baked-potato-herbs": {
+    "source": "Wikimedia Commons (Creamy Mushroom Chicken Steak.jpg)",
+    "en": "Baked Potato with Herbs"
+  },
+  "stir-fry-veg": {
+    "source": "Wikimedia Commons (Stir Fry Wok - Free For Commercial Use - FFCU (2)",
+    "en": "Stir Fry Veg with Sauce"
+  },
+  "vegetable-rice": {
+    "source": "Wikimedia Commons (VEGETABLE PULAO ~ An Indian cuisine made from fr)",
+    "en": "Vegetable Rice"
+  },
+  "oriental-rice": {
+    "source": "Wikimedia Commons (Rice mix with vegetables - IKEA Brighton 2025-11)",
+    "en": "Oriental Rice"
+  },
+  "beef-stroganoff": {
+    "source": "Wikipedia (Beef_Stroganoff)",
+    "en": "Beef Stroganoff"
+  },
+  "shish-tawook": {
+    "source": "Wikipedia (Shish_taouk)",
+    "en": "Shish Tawook"
+  },
+  "bbq-chicken-wings": {
+    "source": "Wikipedia (Buffalo_wing)",
+    "en": "BBQ Chicken Wings"
+  },
+  "peas-mushroom-cream": {
+    "source": "Wikimedia Commons (Liat Portal for Foodie Disorder - Tilapia with c)",
+    "en": "Peas & Mushroom in Cream Sauce"
+  },
+  "chicken-shawarma": {
+    "source": "Wikipedia (Shawarma)",
+    "en": "Chicken Shawarma"
+  },
+  "pasta-bechamel": {
+    "source": "Wikipedia (Pastitsio)",
+    "en": "Pasta Bechamel"
+  },
+  "yellow-rice": {
+    "source": "Wikipedia (Yellow_rice)",
+    "en": "Yellow Rice"
+  },
+  "beef-with-carrots": {
+    "source": "Wikimedia Commons (The Boston Cooking School magazine of culinary s)",
+    "en": "Beef with Carrots"
+  },
+  "chicken-majbous": {
+    "source": "Wikipedia (Kabsa)",
+    "en": "Chicken Majbous"
+  },
+  "spaghetti-arrabiata": {
+    "source": "Wikimedia Commons (DFC 4054 Garlic chili spaghetti tossed with shri)",
+    "en": "Spaghetti Arrabiata"
+  },
+  "chicken-butter": {
+    "source": "Wikipedia (Butter_chicken)",
+    "en": "Chicken Butter"
+  },
+  "chicken-burger": {
+    "source": "Wikipedia (Chicken_sandwich)",
+    "en": "Chicken Burger"
+  },
+  "fish-finger": {
+    "source": "Wikipedia (Fish_finger)",
+    "en": "Fish Finger"
+  },
+  "stir-fry-noodles-veg": {
+    "source": "Wikipedia (Chow_mein)",
+    "en": "Stir Fry Noodles w/ Veg"
+  },
+  "macaroni-cheese": {
+    "source": "Wikipedia (Macaroni_and_cheese)",
+    "en": "Macaroni & Cheese"
+  },
+  "spring-roll": {
+    "source": "Wikipedia (Spring_roll)",
+    "en": "Spring Roll"
+  },
+  "hotdog-sandwiches-sauce": {
+    "source": "Wikipedia (Hot_dog)",
+    "en": "Hotdog Sandwiches with Sauce"
+  },
+  "chicken-fajita": {
+    "source": "Wikipedia (Fajita)",
+    "en": "Chicken Fajita (Platter)"
+  },
+  "chicken-tagine": {
+    "source": "Wikipedia (Tajine)",
+    "en": "Chicken Tagine"
+  },
+  "roasted-potato": {
+    "source": "Wikimedia Commons (Roasted pork leg served with golden potatoes and)",
+    "en": "Roasted Potato"
+  },
+  "vegetable-pizza": {
+    "source": "Wikimedia Commons (Supreme pizza.jpg)",
+    "en": "Vegetable Pizza"
+  },
+  "mix-grill": {
+    "source": "Wikimedia Commons (Rice mix with vegetables - IKEA Brighton 2025-11)",
+    "en": "Mix Grill"
+  },
+  "beef-meatballs": {
+    "source": "Wikimedia Commons (Porcupine meatballs.jpg)",
+    "en": "Beef Meatballs"
+  },
+  "chicken-biryani": {
+    "source": "Wikipedia (Biryani)",
+    "en": "Chicken Biryani"
+  },
+  "prawns-saloona": {
+    "source": "Wikipedia (Shrimp_curry)",
+    "en": "Prawns Saloona"
+  },
+  "biryani-rice": {
+    "source": "Wikimedia Commons (Lamb Biryani.jpg)",
+    "en": "Biryani Rice"
+  },
+  "hearty-beef": {
+    "source": "TheMealDB (Beef Bourguignon)",
+    "en": "Hearty Beef"
+  },
+  "veggie-noodles": {
+    "source": "Wikimedia Commons (Chinese vegetable stir fry noodles.jpg)",
+    "en": "Veggie Noodles"
+  },
+  "beef-stew": {
+    "source": "Wikipedia (Beef_stew)",
+    "en": "Beef Stew"
+  },
+  "penne-arrabiata": {
+    "source": "Wikipedia (Arrabbiata_sauce)",
+    "en": "Penne Arrabiata"
+  },
+  "lamb-stew": {
+    "source": "TheMealDB (Lamb Tagine)",
+    "en": "Lamb Stew"
+  },
+  "fusilli-primavera": {
+    "source": "Wikipedia (Pasta_primavera)",
+    "en": "Fusilli Primavera"
+  },
+  "koshary-sauce": {
+    "source": "Wikipedia (Koshary)",
+    "en": "Koshary w/ Sauce"
+  },
+  "fish-tandoori": {
+    "source": "Wikimedia Commons (Fish fry recipe.jpg)",
+    "en": "Fish Tandoori"
+  },
+  "spaghetti-bolognese": {
+    "source": "Wikipedia (Bolognese_sauce)",
+    "en": "Spaghetti Bolognese"
+  },
+  "paprika-potato": {
+    "source": "Wikimedia Commons (Hobotnica Pecena S Patatama - Konoba Kolona (148)",
+    "en": "Paprika Potato"
+  },
+  "saffron-rice": {
+    "source": "Wikipedia (Saffron_rice)",
+    "en": "Saffron Rice"
+  },
+  "baked-potato": {
+    "source": "Wikipedia (Baked_potato)",
+    "en": "Baked Potato"
+  },
+  "lasagna": {
+    "source": "Wikipedia (Lasagna)",
+    "en": "Lasagna"
+  },
+  "cauliflower-peas-saloona": {
+    "source": "Wikipedia (Aloo_gobi)",
+    "en": "Cauliflower & Green Peas Saloona"
+  },
+  "vermicelli-rice": {
+    "source": "Wikimedia Commons (Arabic rice.jpg)",
+    "en": "Vermicelli Rice"
+  },
+  "chicken-lasagna": {
+    "source": "Wikimedia Commons (Chicken Lazagna.jpg)",
+    "en": "Chicken Lasagna"
+  },
+  "balila": {
+    "source": "Wikipedia (Balila_(dish))",
+    "en": "Balila"
+  },
+  "potato-gratin": {
+    "source": "Wikipedia (Gratin_dauphinois)",
+    "en": "Potato Gratin"
+  },
+  "white-beans-tomato-sauce": {
+    "source": "Wikipedia (Fasolada)",
+    "en": "White Beans in Tomato Sauce"
+  },
+  "fry-chicken-finger": {
+    "source": "Wikipedia (Chicken_fingers)",
+    "en": "Fry Chicken Finger"
+  },
+  "muhallabia": {
+    "source": "Wikipedia (Muhallebi)",
+    "en": "Muhallabia"
+  },
+  "cream-caramel": {
+    "source": "Wikipedia (Crème_caramel)",
+    "en": "Cream Caramel"
+  },
+  "fried-veg": {
+    "source": "Wikimedia Commons (Assortment-of-Chinese-Dishes-01.jpg)",
+    "en": "Fried Vegetables"
+  },
+  "fry-chicken-wings": {
+    "source": "Wikimedia Commons (Crispy Wing Meal (6 Wings, Gravy Mayo, Fanta Ora)",
+    "en": "Fry Chicken Wings"
+  },
+  "custard": {
+    "source": "Wikipedia (Custard)",
+    "en": "Custard"
+  },
+  "basbousa": {
+    "source": "Wikipedia (Basbousa)",
+    "en": "Basbousa"
+  },
+  "cream-brulee": {
+    "source": "Wikipedia (Crème_brûlée)",
+    "en": "Crème Brûlée"
+  },
+  "kunafa": {
+    "source": "Wikipedia (Knafeh)",
+    "en": "Kunafa"
+  },
+  "rice-pudding": {
+    "source": "Wikipedia (Rice_pudding)",
+    "en": "Rice Pudding"
+  },
+  "fruit-tart": {
+    "source": "Wikipedia (Fruit_tart)",
+    "en": "Fruit Tart"
+  },
+  "chocolate-mousse-cake": {
+    "source": "Wikipedia (Chocolate_mousse)",
+    "en": "Chocolate Mousse Cake"
+  },
+  "fruit-gateaux": {
+    "source": "Wikimedia Commons (American cookery (1915) (14781178111).jpg)",
+    "en": "Fruit Gateaux"
+  },
+  "om-ali": {
+    "source": "Wikipedia (Om_Ali)",
+    "en": "Om Ali"
+  },
+  "fruit-pastry": {
+    "source": "Wikipedia (Danish_pastry)",
+    "en": "Fruit Pastry"
+  },
+  "smoked-turkey-roll": {
+    "source": "Wikimedia Commons (Soybean sprouts and smoked turkey salad.jpg)",
+    "en": "Smoked Turkey Roll"
+  },
+  "greek-omelet": {
+    "source": "Wikimedia Commons (Prawns & Feta Omelette.jpg)",
+    "en": "Boiled Eggs / Greek Omelet"
+  },
+  "mutable": {
+    "source": "Wikimedia Commons (Grilled Eggplant Salad.jpg)",
+    "en": "Mutable"
+  },
+  "brown-arabic-bread": {
+    "source": "Wikimedia Commons (Pizza on a whole wheat pita.jpg)",
+    "en": "Brown Arabic Bread"
+  },
+  "marrow-mutable": {
+    "source": "Wikimedia Commons (The Food at Davids Kitchen 018.jpg)",
+    "en": "Marrow Mutable"
+  },
+  "hummus-pesto": {
+    "source": "Wikimedia Commons (Pesto fettucine and a mezze bowl at Hons All-Day)",
+    "en": "Hummus Pesto"
+  },
+  "beetroot-mutable": {
+    "source": "Wikimedia Commons (Hummus with beetroot and paprika (Poznan).jpg)",
+    "en": "Beetroot Mutable"
+  },
+  "arabic-pickles": {
+    "source": "Wikimedia Commons (Pickled turnips with rose sauce.jpg)",
+    "en": "Arabic Pickles"
+  },
+  "asian-slaw": {
+    "source": "Wikimedia Commons (Korean BBQ beef short rib sliders with Asian col)",
+    "en": "Asian Slaw"
+  },
+  "red-cabbage-slaw": {
+    "source": "Wikimedia Commons (Salad with red cabbage, pepper and unidentified )",
+    "en": "Red Cabbage Slaw"
+  },
+  "labneh-zaatar": {
+    "source": "Wikimedia Commons (Labneh (5196911587).jpg)",
+    "en": "Labneh with Zaatar"
+  },
+  "cabbage-apple-slaw": {
+    "source": "Wikimedia Commons (Pulled Pork Tortillas (47063889482).jpg)",
+    "en": "Cabbage & Apple Slaw"
+  },
+  "majbous-rice": {
+    "source": "Wikimedia Commons (Kabsa.jpg)",
+    "en": "Majbous Rice"
+  },
+  "chicken-fajita-sandwich": {
+    "source": "Wikimedia Commons (Flickr elisart 324248450--Beef and chicken fajit)",
+    "en": "Chicken Fajita Sandwich"
+  },
+  "sliced-potato-tagine": {
+    "source": "Wikimedia Commons (Tajine Djaj zitoune maroc.jpg)",
+    "en": "Sliced Potato Tagine"
+  },
+  "vegetable-saloona": {
+    "source": "Wikimedia Commons (Irish stew.jpg)",
+    "en": "Vegetable Saloona"
+  },
+  "dawood-basha": {
+    "source": "Wikimedia Commons (Spaghetti and meatballs 1.jpg)",
+    "en": "Dawood Basha"
+  },
+  "potato-saloona": {
+    "source": "Wikimedia Commons (Aloo gobi.jpg)",
+    "en": "Potato Saloona"
+  },
+  "biryani-rice-daqoos": {
+    "source": "Wikimedia Commons (Kolkata mutton biryani.jpg)",
+    "en": "Biryani Rice w/ Daqoos Sauce"
+  }
+}
